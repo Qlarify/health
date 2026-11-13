@@ -896,7 +896,7 @@ footer{background:var(--section-alt);border-top:1px solid var(--border);color:va
 /* ── Page fade overlay ───────────────────────────────── */
 /* ── Custom cursor ───────────────────────────────────── */
 /* ── Hero body text / note ───────────────────────────── */
-.hero-body { color: var(--ink-light); max-width:520px; margin-bottom:8px; }
+.hero-body { color: var(--ink-light); max-width:520px; margin-top:18px; margin-bottom:8px; }
 .hero-note { font-size:12px; color:var(--ink-light); opacity:.5; margin-top:12px; }
 /* ── Hero stat floats ────────────────────────────────── */
 .hero-stat-float {
