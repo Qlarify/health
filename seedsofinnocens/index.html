@@ -4,18 +4,20 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>Full Digital Audit · Seeds of Innocens · Qlarify Health</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet"/>
+<link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin />
 <style>
-<style>
+@font-face{font-family:'Plus Jakarta Sans';src:url('/fonts/plus-jakarta-sans-latin.woff2') format('woff2');font-weight:200 800;font-style:normal;font-display:swap;}
+@font-face{font-family:'Source Serif 4';src:url('/fonts/source-serif-4-latin.woff2') format('woff2');font-weight:200 900;font-style:normal;font-display:swap;}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --orange:#f07030;
+  --orange:#f07030;--orange-text:#9C472F;--font-body:'Plus Jakarta Sans',sans-serif;--font-display:'Source Serif 4',serif;
   --orange-dim:rgba(240,112,48,.09);
   --orange-mid:rgba(240,112,48,.22);
   --cream:#FAF7F2;
   --ink:#111111;
   --body:#3d3d3d;
-  --muted:#888;
+  --muted:#5B6570;
   --rule:#e5e2dc;
   --surface:#f4f2ee;
   --white:#fff;
@@ -24,15 +26,15 @@
   --amber:#92600a; --amber-bg:#fdf6ea; --amber-b:rgba(146,96,10,.18);
 }
 html{scroll-behavior:smooth}
-body{font-family:'Inter',sans-serif;font-size:14px;color:var(--body);background:var(--white);line-height:1.65;-webkit-font-smoothing:antialiased}
+body{font-family:var(--font-body);font-size:14px;color:var(--body);background:var(--white);line-height:1.65;-webkit-font-smoothing:antialiased}
 
 /* ── NAV ───────────────────────────────── */
 nav{position:sticky;top:0;z-index:200;background:var(--white);border-bottom:1px solid var(--rule);padding:0 48px;height:58px;display:flex;align-items:center;justify-content:space-between}
 .logo{display:inline-flex;align-items:center;text-decoration:none;flex-shrink:0}
 .logo svg{height:36px;width:auto;display:block}
 .nav-r{display:flex;align-items:center;gap:18px;font-size:11px;color:var(--muted)}
-.nav-pill{background:var(--orange-dim);border:1px solid var(--orange-mid);color:var(--orange);font-size:10px;font-weight:700;padding:4px 13px;border-radius:20px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
-.nav-cta{background:var(--orange);color:var(--white);font-size:11px;font-weight:700;padding:8px 18px;border-radius:4px;text-decoration:none;letter-spacing:.02em;white-space:nowrap}
+.nav-pill{background:var(--orange-dim);border:1px solid var(--orange-mid);color:var(--orange-text);font-size:10px;font-weight:700;padding:4px 13px;border-radius:20px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.nav-cta{background:var(--orange-text);color:var(--white);font-size:11px;font-weight:700;padding:8px 18px;border-radius:4px;text-decoration:none;letter-spacing:.02em;white-space:nowrap}
 
 /* ── LAYOUT ────────────────────────────── */
 .wrap{max-width:860px;margin:0 auto;padding:0 48px}
@@ -40,14 +42,14 @@ nav{position:sticky;top:0;z-index:200;background:var(--white);border-bottom:1px 
 
 /* ── COVER ─────────────────────────────── */
 .cover{background:var(--cream);padding:80px 0 68px;border-bottom:3px solid var(--orange)}
-.eyebrow{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--orange);margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.eyebrow{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--orange-text);margin-bottom:20px;display:flex;align-items:center;gap:10px}
 .eyebrow::before{content:'';width:28px;height:2px;background:var(--orange);flex-shrink:0}
 h1{font-size:clamp(34px,5.5vw,56px);font-weight:700;line-height:1.06;letter-spacing:-.025em;color:var(--ink);margin-bottom:20px}
-h1 em{font-style:italic;color:var(--orange);font-weight:400}
+h1 em{font-style:italic;color:var(--orange-text);font-weight:400}
 .cover-sub{font-size:15px;color:var(--body);max-width:580px;line-height:1.8;margin-bottom:36px}
 .cover-meta{display:flex;gap:24px;flex-wrap:wrap;font-size:12px;color:var(--muted);border-top:1px solid var(--rule);padding-top:20px;align-items:center}
 .cover-meta strong{color:var(--ink)}
-.sep{color:var(--rule);font-size:16px}
+.sep{color:var(--muted);font-size:16px}
 .badge-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px}
 .badge{display:inline-flex;align-items:center;gap:6px;background:var(--white);border:1px solid var(--rule);border-radius:4px;padding:6px 14px;font-size:11px;font-weight:600;color:var(--body)}
 .badge .dot{width:7px;height:7px;border-radius:50%}
@@ -69,17 +71,17 @@ h1 em{font-style:italic;color:var(--orange);font-weight:400}
 .section.cream{background:var(--cream)}
 .s-num{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
 h2{font-size:clamp(22px,3.8vw,34px);font-weight:700;letter-spacing:-.022em;line-height:1.15;color:var(--ink);margin-bottom:14px}
-h2 em{font-style:italic;color:var(--orange);font-weight:400}
+h2 em{font-style:italic;color:var(--orange-text);font-weight:400}
 .s-intro{font-size:13px;color:var(--body);max-width:640px;line-height:1.85;margin-bottom:40px}
 h3{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:10px;line-height:1.3}
-h3 em{font-style:italic;color:var(--orange);font-weight:400}
+h3 em{font-style:italic;color:var(--orange-text);font-weight:400}
 
 /* ── STAT STRIP ────────────────────────── */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:8px;overflow:hidden;margin-bottom:40px}
 @media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
 .stat{background:var(--white);padding:24px 18px}
 .stat .v{font-size:28px;font-weight:700;letter-spacing:-.03em;line-height:1;margin-bottom:4px;color:var(--ink)}
-.stat .v.o{color:var(--orange)}.stat .v.r{color:var(--red)}.stat .v.g{color:var(--green)}
+.stat .v.o{color:var(--orange-text)}.stat .v.r{color:var(--red)}.stat .v.g{color:var(--green)}
 .stat .l{font-size:11px;color:var(--muted);line-height:1.4}
 
 /* ── CARDS GRID ────────────────────────── */
@@ -95,7 +97,7 @@ h3 em{font-style:italic;color:var(--orange);font-weight:400}
 .card-body{font-size:12px;color:var(--body);line-height:1.6}
 
 /* ── CALLOUT ───────────────────────────── */
-.callout{background:var(--orange-dim);border-left:3px solid var(--orange);border-radius:0 6px 6px 0;padding:16px 22px;font-size:13px;color:var(--body);margin-bottom:32px;line-height:1.7}
+.callout{background:var(--orange-dim);border-left:3px solid var(--orange);border-radius:0 6px 6px 0;padding:16px 22px;font-size:13px;color:var(--ink);margin-bottom:32px;line-height:1.7}
 .callout strong{color:var(--ink)}
 
 /* ── TABLE ─────────────────────────────── */
@@ -133,10 +135,10 @@ tr.hl td.q{color:var(--red)}
 /* ── FIX ITEMS ─────────────────────────── */
 .fix{display:grid;grid-template-columns:38px 1fr;gap:0 18px;padding:28px 0;border-bottom:1px solid var(--rule);align-items:start}
 .fix:last-child{border-bottom:none;padding-bottom:0}
-.fix-n{width:38px;height:38px;border-radius:50%;background:var(--orange);color:var(--white);font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.fix-n{width:38px;height:38px;border-radius:50%;background:var(--orange-text);color:var(--white);font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .fix-body h3{margin-bottom:8px}
 .fix-body p{font-size:13px;color:var(--body);line-height:1.75}
-.effort{display:inline-block;margin-top:10px;font-size:11px;font-weight:600;color:var(--orange)}
+.effort{display:inline-block;margin-top:10px;font-size:11px;font-weight:600;color:var(--orange-text)}
 
 /* ── SERVICE CARDS ─────────────────────── */
 .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:32px}
@@ -145,9 +147,9 @@ tr.hl td.q{color:var(--red)}
 .svc .svc-icon{font-size:22px;margin-bottom:12px}
 .svc .svc-title{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:5px}
 .svc .svc-desc{font-size:12px;color:var(--muted);line-height:1.55}
-.svc.flagship{border-color:var(--orange);background:var(--orange-dim)}
-.svc.flagship .svc-title{color:var(--orange)}
-.flagship-badge{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--orange);margin-bottom:6px;display:block}
+.svc.flagship{border-color:var(--orange-text);background:var(--orange-dim)}
+.svc.flagship .svc-title{color:var(--orange-text)}
+.flagship-badge{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--orange-text);margin-bottom:6px;display:block}
 
 /* ── ROADMAP ───────────────────────────── */
 .roadmap{border:1px solid var(--rule);border-radius:8px;overflow:hidden;margin-top:40px}
@@ -156,7 +158,7 @@ tr.hl td.q{color:var(--red)}
 .rr:last-child{border-bottom:none}
 .rr>div{padding:15px 16px;font-size:12px;border-right:1px solid var(--rule)}
 .rr>div:last-child{border-right:none}
-.rr-n{background:var(--orange-dim);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--orange);font-size:14px;padding:0}
+.rr-n{background:var(--orange-dim);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--orange-text);font-size:14px;padding:0}
 .rr-phase{font-weight:600;color:var(--ink)}
 .rr-weeks{font-size:11px;color:var(--muted);margin-top:3px}
 .rr-target{color:var(--green);font-weight:600;font-size:11px}
@@ -165,7 +167,7 @@ tr.hl td.q{color:var(--red)}
 /* ── HONEST BOX ────────────────────────── */
 .honest{background:var(--cream);border-radius:10px;padding:40px;margin-top:48px;border:1px solid var(--rule)}
 .honest h3{font-size:22px;font-weight:700;letter-spacing:-.02em;color:var(--ink);margin-bottom:12px;line-height:1.2}
-.honest h3 em{font-style:italic;color:var(--orange);font-weight:400}
+.honest h3 em{font-style:italic;color:var(--orange-text);font-weight:400}
 .honest p{font-size:13px;color:var(--body);line-height:1.8;margin-bottom:12px}
 .honest p:last-child{margin-bottom:0}
 .honest p strong{color:var(--ink)}
@@ -175,7 +177,7 @@ tr.hl td.q{color:var(--red)}
 .principles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:32px 0}
 @media(max-width:520px){.principles{grid-template-columns:1fr}}
 .principle{padding:22px;border:1px solid var(--rule);border-radius:8px}
-.p-num{font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--orange);margin-bottom:6px}
+.p-num{font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--orange-text);margin-bottom:6px}
 .p-icon{font-size:20px;margin-bottom:8px;display:block}
 .p-title{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:4px}
 .p-body{font-size:12px;color:var(--muted);line-height:1.55}
@@ -184,18 +186,18 @@ tr.hl td.q{color:var(--red)}
 .cta-section{background:var(--ink);border-radius:12px;padding:52px 48px;margin:60px 0 0;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
 @media(max-width:600px){.cta-section{grid-template-columns:1fr;padding:36px 28px}}
 .cta-section h2{color:var(--white);margin-bottom:10px}
-.cta-section h2 em{color:var(--orange)}
+.cta-section h2 em{color:var(--orange-text)}
 .cta-section p{font-size:13px;color:#aaa;line-height:1.7;max-width:440px}
 .cta-box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:28px 26px;min-width:210px}
 .cta-box .cta-note{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#666;margin-bottom:16px}
-.cta-btn{display:block;background:var(--orange);color:var(--white);font-size:13px;font-weight:700;padding:13px 20px;border-radius:5px;text-decoration:none;text-align:center;margin-bottom:14px;letter-spacing:.02em}
+.cta-btn{display:block;background:var(--orange-text);color:var(--white);font-size:13px;font-weight:700;padding:13px 20px;border-radius:5px;text-decoration:none;text-align:center;margin-bottom:14px;letter-spacing:.02em}
 .cta-link{display:block;font-size:12px;color:#aaa;line-height:2.2;text-decoration:none}
-.cta-link strong{color:var(--orange)}
+.cta-link strong{color:var(--orange-text)}
 .cta-guarantee{font-size:10px;color:#555;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08)}
 
 /* ── FOOTER ────────────────────────────── */
 footer{border-top:1px solid var(--rule);padding:22px 48px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:11px;color:var(--muted)}
-footer strong{color:var(--orange)}
+footer strong{color:var(--orange-text)}
 @media(max-width:600px){footer{padding:20px}}
 
 /* ── UTILS ─────────────────────────────── */
@@ -205,25 +207,33 @@ footer strong{color:var(--orange)}
 .sub-note{font-size:13px;color:var(--body);margin-bottom:20px;line-height:1.7}
 .divider{height:1px;background:var(--rule);margin:40px 0}
 @media print{nav{position:static}.section{page-break-inside:avoid}.wrap{padding:0 24px}}
-</style>
-</head>
 
 /* ── TABS ─────────────────────────────── */
 .tab-bar-outer{position:sticky;top:58px;z-index:150;background:var(--white);border-bottom:1px solid var(--rule)}
 .tab-bar{max-width:860px;margin:0 auto;padding:0 48px;display:flex;overflow-x:auto;scrollbar-width:none}
 .tab-bar::-webkit-scrollbar{display:none}
 @media(max-width:680px){.tab-bar{padding:0 16px}}
-.tab-btn{flex-shrink:0;background:none;border:none;cursor:pointer;font-family:'Inter',sans-serif;font-size:13px;font-weight:500;color:var(--muted);padding:15px 22px;border-bottom:2px solid transparent;transition:color .18s,border-color .18s;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.tab-btn{flex-shrink:0;background:none;border:none;cursor:pointer;font-family:var(--font-body);font-size:13px;font-weight:500;color:var(--muted);padding:15px 22px;border-bottom:2px solid transparent;transition:color .18s,border-color .18s;display:flex;align-items:center;gap:8px;white-space:nowrap}
 .tab-btn:hover{color:var(--ink)}
-.tab-btn.active{color:var(--orange);border-bottom-color:var(--orange);font-weight:700}
+.tab-btn.active{color:var(--orange-text);border-bottom-color:var(--orange-text);font-weight:700}
 .tab-icon{font-size:15px;line-height:1}
 .tab-panel{display:none}
 .tab-panel.active{display:block}
 .panel-inner{max-width:860px;margin:0 auto;padding:0 48px}
 @media(max-width:680px){.panel-inner{padding:0 20px}}
 .cream-panel{background:var(--cream)}
+.cta-section .eyebrow,.cta-section h2 em,.cta-link strong{color:#F2A585;}
+.cta-box .cta-note,.cta-guarantee{color:rgba(255,255,255,.78);}
+.skip-link{position:fixed;top:8px;left:16px;z-index:1000;padding:12px 18px;background:var(--ink);color:white;border-radius:8px;transform:translateY(-160%);text-decoration:none;}
+.skip-link:focus{transform:none;}
+main{display:block;}
+button{min-height:44px;}
+.logo,.nav-cta,.tab-btn,.cta-btn,.cta-link{min-height:44px;display:inline-flex;align-items:center;}
+.tbl{max-width:100%;}
+@media(max-width:680px){.tbl table{min-width:0!important;table-layout:fixed;}.tbl th,.tbl td{padding:8px 6px;overflow-wrap:anywhere;}.chip{white-space:normal;}.nav-r{gap:8px}.nav-pill{display:none}#main-content *{min-width:0}#main-content div[style*="grid-template-columns"]{grid-template-columns:1fr!important}.cta-box{min-width:0}.rr{grid-template-columns:28px 1fr}.rr>div{padding:12px 8px}.tab-bar{flex-wrap:wrap;overflow:visible}.tab-btn{white-space:normal;flex:1 1 auto;justify-content:center;padding:12px 10px}}
 </style>
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 
 <!-- NAV -->
 <nav>
@@ -240,6 +250,7 @@ footer strong{color:var(--orange)}
     <span class="nav-cta" style="cursor:pointer" onclick="window.open('https://calendly.com/qlarify-marketing/30min','_blank')">Book 30-min call →</span>
   </div>
 </nav>
+<main id="main-content">
 
 
 
@@ -282,10 +293,10 @@ footer strong{color:var(--orange)}
 
 <div class="tab-bar-outer">
   <div class="tab-bar">
-    <button class="tab-btn active" data-tab="website"><span class="tab-icon">🌐</span>Website</button>
-    <button class="tab-btn" data-tab="social"><span class="tab-icon">📱</span>Social Media</button>
-    <button class="tab-btn" data-tab="youtube"><span class="tab-icon">▶️</span>YouTube</button>
-    <button class="tab-btn" data-tab="qlarify"><span class="tab-icon">🎯</span>Qlarify's Approach</button>
+    <button type="button" class="tab-btn active" data-tab="website"><span class="tab-icon">🌐</span>Website</button>
+    <button type="button" class="tab-btn" data-tab="social"><span class="tab-icon">📱</span>Social Media</button>
+    <button type="button" class="tab-btn" data-tab="youtube"><span class="tab-icon">▶️</span>YouTube</button>
+    <button type="button" class="tab-btn" data-tab="qlarify"><span class="tab-icon">🎯</span>Qlarify's Approach</button>
   </div>
 </div>
 
@@ -518,7 +529,7 @@ footer strong{color:var(--orange)}
         <div style="font-size:10px;color:var(--body);line-height:1.8">→ Post-transfer care guides<br>→ Cycle recovery videos<br>→ Medication reminders<br>→ Second cycle prep</div>
       </div>
     </div>
-    <div style="font-size:11px;color:var(--muted);text-align:right;margin-bottom:40px">Source: <a href="http://qlarify.health/video" target="_blank" style="color:var(--orange);text-decoration:none">qlarify.health/video ↗</a></div>
+    <div style="font-size:11px;color:var(--muted);text-align:right;margin-bottom:40px">Source: <a href="http://qlarify.health/video" target="_blank" style="color:var(--orange-text);text-decoration:none">qlarify.health/video ↗</a></div>
 
     <!-- SEEDS YOUTUBE VIDEO SPLIT -->
     <div style="border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin-bottom:8px">
@@ -539,7 +550,7 @@ footer strong{color:var(--orange)}
             </div>
             <div style="position:absolute;left:0;top:0;height:100%;width:25%;border:2px dashed rgba(240,112,48,.5);border-radius:4px;pointer-events:none"></div>
           </div>
-          <div style="font-size:11px;color:var(--muted)">Should be <strong style="color:var(--orange)">25%</strong> · Missing Hindi symptom series</div>
+          <div style="font-size:11px;color:var(--muted)">Should be <strong style="color:var(--orange-text)">25%</strong> · Missing Hindi symptom series</div>
         </div>
 
         <!-- Stage 02 -->
@@ -551,7 +562,7 @@ footer strong{color:var(--orange)}
             </div>
             <div style="position:absolute;left:0;top:0;height:100%;width:40%;border:2px dashed rgba(240,112,48,.5);border-radius:4px;pointer-events:none"></div>
           </div>
-          <div style="font-size:11px;color:var(--muted)">Should be <strong style="color:var(--orange)">40%</strong> · Over-indexed on testimonials</div>
+          <div style="font-size:11px;color:var(--muted)">Should be <strong style="color:var(--orange-text)">40%</strong> · Over-indexed on testimonials</div>
         </div>
 
         <!-- Stage 03 -->
@@ -563,7 +574,7 @@ footer strong{color:var(--orange)}
             </div>
             <div style="position:absolute;left:0;top:0;height:100%;width:25%;border:2px dashed rgba(240,112,48,.5);border-radius:4px;pointer-events:none"></div>
           </div>
-          <div style="font-size:11px;color:var(--muted)">Should be <strong style="color:var(--orange)">25%</strong> · No cost or procedure videos</div>
+          <div style="font-size:11px;color:var(--muted)">Should be <strong style="color:var(--orange-text)">25%</strong> · No cost or procedure videos</div>
         </div>
 
         <!-- Stage 04 -->
@@ -576,7 +587,7 @@ footer strong{color:var(--orange)}
             </div>
             <div style="position:absolute;left:0;top:0;height:100%;width:10%;border:2px dashed rgba(240,112,48,.5);border-radius:4px;pointer-events:none"></div>
           </div>
-          <div style="font-size:11px;color:var(--muted)">Should be <strong style="color:var(--orange)">10%</strong> · No post-cycle retention content</div>
+          <div style="font-size:11px;color:var(--muted)">Should be <strong style="color:var(--orange-text)">10%</strong> · No post-cycle retention content</div>
         </div>
       </div>
 
@@ -708,7 +719,7 @@ footer strong{color:var(--orange)}
 <div class="panel-inner" style="padding-bottom:64px">
 <div class="cta-section">
   <div>
-    <div class="eyebrow" style="color:#f07030">Free 30-minute walkthrough</div>
+    <div class="eyebrow">Free 30-minute walkthrough</div>
     <h2 style="color:var(--white)">Let's talk about what<br><em>90 days looks like.</em></h2>
     <p>No deck. No pitch. We'll walk through what to prioritise for Seeds of Innocens — website, social, or YouTube first — and what the first 90 days of a Qlarify engagement actually delivers. Prepared for Dr. Gauri Agarwal and the Seeds of Innocens leadership team.</p>
   </div>
@@ -724,12 +735,11 @@ footer strong{color:var(--orange)}
 
 
 </div>
+</main>
 <footer>
   <span>© 2026 <strong>Qlarify Health</strong> · A Digitinize Creative Company · qlarify.health</span>
   <span>Full Digital Audit · Seeds of Innocens · May 2026</span>
 </footer>
-
-</body>
 
 <script>
 (function(){

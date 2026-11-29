@@ -1,3 +1,4 @@
+document.documentElement.classList.add('js');
 var pageMeta={
   home:{title:'Healthcare Marketing Agency India | Qlarify Health',desc:'India\'s specialist hospital marketing agency. We build video systems, SEO strategies, and paid media campaigns that turn patient intent into measurable OPD growth and enquiry volume.'},
   video:{title:'Video as Infrastructure for Hospitals | Qlarify Health',desc:'Structured healthcare video production mapped to the patient decision journey. From symptom explainers to 3D animations — build trust and drive measurably higher appointment conversions.'},
@@ -120,6 +121,14 @@ function navTo(e, id){
   }
   // else: real navigation handles it
 }
+function setNavActive(id){
+  document.querySelectorAll('.nav-links li>a,.nav-links li>button').forEach(function(btn){
+    btn.classList.remove('nav-active');
+    var oc=btn.getAttribute('onclick')||'';
+    if(oc.indexOf("'"+id+"'")>-1)btn.classList.add('nav-active');
+    if(['seo','paid','social','email','opd'].indexOf(id)>-1&&oc.indexOf('toggleDd')>-1)btn.classList.add('nav-active');
+  });
+}
 function showPage(id){
   var pages=document.querySelectorAll('.page');
   pages.forEach(function(p){p.classList.remove('active');});
@@ -127,36 +136,11 @@ function showPage(id){
   if(!pg)return;
   pg.classList.add('active');
   updateMeta(id);
-  if(id==='paid'&&window.__baSyncAfterImg){window.__baSyncAfterImg();}
+  setNavActive(id);
+  if(id==='paid'&&window.__baSyncAfterImg)window.__baSyncAfterImg();
   window.scrollTo({top:0,behavior:'instant'});
-  document.getElementById('nav-links').classList.remove('mobile-open');
-  document.getElementById('hamburger').classList.remove('open');
-  var ov=document.getElementById('mob-overlay');
-  if(ov) ov.classList.remove('visible');
-  var nav=document.getElementById('main-nav');
-  nav.style.zIndex='';nav.style.backdropFilter='';nav.style.webkitBackdropFilter='';
-  document.body.style.overflow='';
-  document.querySelectorAll('.has-dd').forEach(function(l){l.classList.remove('dd-open');});
-  setTimeout(function(){
-    var anims=Array.from(pg.querySelectorAll('.anim,.anim-left,.anim-right'));
-    var groups=Array.from(pg.querySelectorAll('.anim-group'));
-    // Phase 1: batch all class removes (writes)
-    anims.forEach(function(el){el.classList.remove('visible');});
-    groups.forEach(function(g){g.classList.remove('visible');});
-    // Phase 2: single reflow to commit removals, then batch delay writes
-    void pg.offsetHeight;
-    anims.forEach(function(el,i){el.style.transitionDelay=Math.min(i*0.048,0.34)+'s';});
-    // Phase 3: batch all reads (no interleaved writes — no per-element reflow)
-    var vp=window.innerHeight+60;
-    var animTops=anims.map(function(el){return el.getBoundingClientRect().top;});
-    var groupTops=groups.map(function(g){return g.getBoundingClientRect().top;});
-    // Phase 4: batch all final writes
-    anims.forEach(function(el,i){if(animTops[i]<vp)el.classList.add('visible');else obs.observe(el);});
-    groups.forEach(function(g,i){
-      if(groupTops[i]<vp){g.classList.add('visible');}
-      else{(new IntersectionObserver(function(entries,io){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});},{threshold:0.1,rootMargin:'0px 0px 50px 0px'})).observe(g);}
-    });
-  },260);
+  closeMobile(false);
+  document.querySelectorAll('.has-dd').forEach(function(l){l.classList.remove('dd-open');setDropdownState(l,false);});
   placeTopLeadForm(pg);
   placeArticleCta(pg);
 }
@@ -171,51 +155,50 @@ function placeTopLeadForm(activePage) {
     if (bc) { bc.insertAdjacentElement('afterend', el); }
     else { activePage.insertAdjacentElement('afterbegin', el); }
   }
-  el.style.display = '';
+  el.hidden = false;
 }
 function placeArticleCta(activePage) {
   var el = document.getElementById('global-article-cta');
   if (!el) return;
   var article = activePage.querySelector('article');
-  if (!article) { el.style.display = 'none'; return; }
+  if (!article) { el.hidden = true; return; }
   article.insertAdjacentElement('afterend', el);
-  el.style.display = '';
+  el.hidden = false;
 }
 function toggleDd(id,e){
   e&&e.stopPropagation();
   var li=document.getElementById(id).parentElement;
   var open=li.classList.contains('dd-open');
-  document.querySelectorAll('.has-dd').forEach(function(l){l.classList.remove('dd-open');});
-  if(!open)li.classList.add('dd-open');
+  document.querySelectorAll('.has-dd').forEach(function(l){l.classList.remove('dd-open');setDropdownState(l,false);});
+  if(!open){li.classList.add('dd-open');setDropdownState(li,true);}
 }
 document.addEventListener('click',function(e){
-  if(!e.target.closest('.has-dd'))document.querySelectorAll('.has-dd').forEach(function(l){l.classList.remove('dd-open');});
+  if(!e.target.closest('.has-dd'))document.querySelectorAll('.has-dd').forEach(function(l){l.classList.remove('dd-open');setDropdownState(l,false);});
 });
-function toggleMobile(){
-  var nl=document.getElementById('nav-links');
-  var hb=document.getElementById('hamburger');
-  var ov=document.getElementById('mob-overlay');
-  var open=nl.classList.toggle('mobile-open');
-  hb.classList.toggle('open',open);
-  if(ov) ov.classList.toggle('visible',open);
-  var nav=document.getElementById('main-nav');
-  nav.style.zIndex=open?'301':'';
-  nav.style.backdropFilter=open?'none':'';
-  nav.style.webkitBackdropFilter=open?'none':'';
-  document.body.style.overflow=open?'hidden':'';
+var lastNavTrigger=null;
+function setDropdownState(li,open){var btn=li.querySelector('button');if(btn)btn.setAttribute('aria-expanded',String(open));}
+function closeMobile(restore){
+  var nl=document.getElementById('nav-links'),hb=document.getElementById('hamburger'),ov=document.getElementById('mob-overlay');
+  if(!nl||!hb)return;
+  nl.classList.remove('mobile-open');hb.classList.remove('open');hb.setAttribute('aria-expanded','false');
+  if(ov)ov.classList.remove('visible');document.body.classList.remove('menu-open');
+  if(restore&&lastNavTrigger)lastNavTrigger.focus();
 }
+function toggleMobile(){
+  var nl=document.getElementById('nav-links'),hb=document.getElementById('hamburger'),ov=document.getElementById('mob-overlay');
+  var open=!nl.classList.contains('mobile-open');
+  if(open)lastNavTrigger=hb;
+  nl.classList.toggle('mobile-open',open);hb.classList.toggle('open',open);hb.setAttribute('aria-expanded',String(open));
+  if(ov)ov.classList.toggle('visible',open);document.body.classList.toggle('menu-open',open);
+}
+
 window.addEventListener('scroll',function(){
   var sy=window.scrollY;
   document.getElementById('main-nav').classList.toggle('scrolled',sy>40);
   var st=document.getElementById('scroll-top');
   if(st) st.classList.toggle('visible',sy>400);
 },{ passive:true });
-var obs=new IntersectionObserver(function(entries){
-  entries.forEach(function(e){
-    if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}
-  });
-},{threshold:0.08,rootMargin:'0px 0px 60px 0px'});
-document.querySelectorAll('.anim,.anim-left,.anim-right').forEach(function(el){obs.observe(el);});
+
 // Path routing — generic nested-path support
 // Map: URL path → SPA page id. Most slugs match directly; the renamed /blog
 // articles keep their original 'blog-*' page ids even though they now live
@@ -301,12 +284,12 @@ window.addEventListener('popstate',function(){
   function syncAfterImg(){
     var w=wrap.offsetWidth;if(w===0)return;
     var hh=base.offsetHeight||300;
-    afterImg.style.width=w+'px';afterImg.style.height=hh+'px';
+    afterImg.style.setProperty('--ba-width',w+'px');afterImg.style.setProperty('--ba-height',hh+'px');
   }
   function setPos(clientX){
     var r=wrap.getBoundingClientRect();
     var pct=Math.max(5,Math.min(95,((clientX-r.left)/r.width)*100));
-    clip.style.width=pct+'%';divider.style.left=pct+'%';handle.style.left=pct+'%';syncAfterImg();
+    clip.style.setProperty('--ba-position',pct+'%');divider.style.setProperty('--ba-position',pct+'%');handle.style.setProperty('--ba-position',pct+'%');syncAfterImg();
   }
   window.__baSyncAfterImg=function(){
     requestAnimationFrame(function(){requestAnimationFrame(function(){
@@ -324,352 +307,12 @@ window.addEventListener('popstate',function(){
   wrap.addEventListener('touchend',function(){drag=false;});
   window.addEventListener('resize',function(){if(window.__baSyncAfterImg)window.__baSyncAfterImg();});
 })();
-/* ═══════════════════════════════════════════════════
-   ANIMATION ENGINE
-═══════════════════════════════════════════════════ */
-(function(){
-  'use strict';
-  var raf=requestAnimationFrame;
-  function lerp(a,b,t){return a+(b-a)*t;}
-  function easeOut3(t){return 1-Math.pow(1-t,3);}
-  function clamp(v,lo,hi){return Math.max(lo,Math.min(hi,v));}
-  function onVis(el,cb,thresh){
-    if(!el)return;
-    var io=new IntersectionObserver(function(entries){
-      entries.forEach(function(e){if(e.isIntersecting){cb(el);io.unobserve(el);}});
-    },{threshold:thresh||0.2,rootMargin:'0px 0px 40px 0px'});
-    io.observe(el);
-  }
-  /* scroll progress */
-  var prog=document.createElement('div');prog.id='scroll-prog';document.body.prepend(prog);
-  window.addEventListener('scroll',function(){
-    prog.style.width=clamp(window.scrollY/(Math.max(1,document.documentElement.scrollHeight-window.innerHeight))*100,0,100)+'%';
-  },{passive:true});
-  /* page overlay */
-  /* overlay removed — no flash */
-  /* cursor — simple dot */
-  var dot = document.createElement('div');
-  dot.id = 'cur-dot';
-  document.body.appendChild(dot);
-  document.addEventListener('mousemove', function(e) {
-    dot.style.left = e.clientX + 'px';
-    dot.style.top  = e.clientY + 'px';
-  }, { passive: true });
-  var hs = 'a,button,.service-card,.rp-feat-card,.ab-hosp-card,.ab-val,.vi-trigger,.pm-stage-card,.opd-result-card';
-  document.addEventListener('mouseover', function(e) { if (e.target.closest(hs)) dot.classList.add('h'); });
-  document.addEventListener('mouseout',  function(e) { if (e.target.closest(hs)) dot.classList.remove('h'); });
-  document.addEventListener('mousedown', function() { dot.classList.add('c'); });
-  document.addEventListener('mouseup',   function() { dot.classList.remove('c'); });
-  /* hero canvas removed — was drawing expanding rings + drifting particles
-     that read as visual noise. The static hero design now stands on its own. */
-  /* chart bars */
-  (function(){
-    var barData=[['hbar1',240,60,0],['hbar2',220,80,80],['hbar3',200,100,160],['hbar4',180,120,240],['hbar5',155,145,320],['hbar6',168,132,400]];
-    var heroVis=document.querySelector('.hero-visual');if(!heroVis)return;
-    var fired=false;
-    onVis(heroVis,function(){
-      if(fired)return;fired=true;
-      barData.forEach(function(bd){
-        var el=document.getElementById(bd[0]);if(!el)return;
-        var fY=bd[1],fH=bd[2],delay=bd[3];
-        setTimeout(function(){
-          var t0=null,dur=950;
-          (function frame(ts){if(!t0)t0=ts;var t=Math.min((ts-t0)/dur,1),e=easeOut3(t);el.setAttribute('height',Math.round(e*fH));el.setAttribute('y',Math.round(300-e*fH));if(t<1)raf(frame);})(performance.now());
-        },delay);
-      });
-      var trend=document.getElementById('htrend');
-      if(trend){
-        var fp=[[327,240],[353,222],[379,200],[405,178],[431,154],[457,166]];
-        setTimeout(function(){
-          var t0=null,dur=1200;
-          (function frame(ts){if(!t0)t0=ts;var t=Math.min((ts-t0)/dur,1),e=easeOut3(t);
-            var pts=fp.map(function(p){return p[0]+','+(Math.round(300+(p[1]-300)*e));});
-            trend.setAttribute('points',pts.join(' '));if(t<1)raf(frame);})(performance.now());
-        },350);
-      }
-    },0.25);
-  })();
-  /* count-up */
-  function countUp(el,target,suffix,dur){
-    var t0=null;
-    (function frame(ts){if(!t0)t0=ts;var t=Math.min((ts-t0)/dur,1);
-      el.textContent=Math.round(easeOut3(t)*target)+suffix;
-      if(t<1)raf(frame);else el.textContent=target+suffix;})(performance.now());
-  }
-  var hosEl=document.getElementById('sn-hospitals'),engEl=document.getElementById('sn-engagements');
-  if(hosEl)onVis(hosEl,function(){countUp(hosEl,10,'+',1400);},0.6);
-  if(engEl)onVis(engEl,function(){countUp(engEl,17,'+',1600);},0.6);
-  /* anim-group grids */
-  document.querySelectorAll('.services-grid,.vals-grid,.opd-results,.psych-grid,.flow-cols').forEach(function(g){g.classList.add('anim-group');});
-  var gObs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');gObs.unobserve(e.target);}});},{threshold:0.1,rootMargin:'0px 0px 50px 0px'});
-  document.querySelectorAll('.anim-group').forEach(function(g){gObs.observe(g);});
-  /* problem items pulse bar */
-  (function(){
-    var items=document.querySelectorAll('.problem-item');
-    var pObs=new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if(!e.isIntersecting)return;
-        var i=Array.prototype.indexOf.call(items,e.target);
-        setTimeout(function(){e.target.classList.add('p-in');},i*130);
-        pObs.unobserve(e.target);
-      });
-    },{threshold:0.3});
-    items.forEach(function(el){pObs.observe(el);});
-  })();
-  /* logo marquee */
-  (function(){
-    var list=document.querySelector('.logos-list');if(!list)return;
-    var orig=list.innerHTML;
-    var wrap=document.createElement('div');wrap.className='logos-marquee-wrap';
-    var track=document.createElement('div');track.className='logos-track';
-    track.innerHTML=orig+orig;wrap.appendChild(track);
-    list.parentNode.replaceChild(wrap,list);
-  })();
-  /* 3D card tilt — purely decorative, deferred until browser is idle */
-  (window.requestIdleCallback||function(cb){setTimeout(cb,200);})(function(){
-    function applyTilt(card,deg){
-      card.addEventListener('mousemove',function(e){
-        var r=card.getBoundingClientRect();
-        var dx=(e.clientX-r.left-r.width/2)/(r.width/2),dy=(e.clientY-r.top-r.height/2)/(r.height/2);
-        card.style.transform='translateY(-6px) rotateX('+(-dy*deg)+'deg) rotateY('+(dx*deg)+'deg)';
-        card.style.transition='transform 0.1s ease,box-shadow 0.2s';
-      });
-      card.addEventListener('mouseleave',function(){card.style.transform='';card.style.transition='transform 0.4s cubic-bezier(.25,.46,.45,.94),box-shadow 0.3s';});
-    }
-    document.querySelectorAll('.service-card').forEach(function(c){applyTilt(c,5);});
-    document.querySelectorAll('.val-card').forEach(function(c){applyTilt(c,3);});
-    document.querySelectorAll('.stat-card').forEach(function(c){applyTilt(c,2.5);});
-  });
-  /* journey steps cycle */
-  function initSteps(contSel,stepSel,cls,interval){
-    document.querySelectorAll(contSel).forEach(function(container){
-      var steps=container.querySelectorAll(stepSel);if(!steps.length)return;
-      var cur=0,timer=null;
-      function activate(i){steps.forEach(function(s){s.classList.remove(cls);});steps[i].classList.add(cls);cur=(i+1)%steps.length;}
-      steps.forEach(function(s,i){s.addEventListener('click',function(){clearInterval(timer);activate(i);timer=setInterval(function(){activate(cur);},interval);});});
-      var io=new IntersectionObserver(function(entries){
-        if(entries[0].isIntersecting){activate(0);timer=setInterval(function(){activate(cur);},interval);}
-        else{clearInterval(timer);steps.forEach(function(s){s.classList.remove(cls);});}
-      },{threshold:0.25});
-      io.observe(container);
-    });
-  }
-  initSteps('.journey-grid','.j-step','j-active',2400);
-  initSteps('.opd-funnel','.opd-step','opd-act',2200);
-  /* OPD connector draw */
-  document.querySelectorAll('.opd-funnel').forEach(function(f){
-    var conn=document.createElement('div');conn.className='opd-connector';f.appendChild(conn);
-    onVis(f,function(){setTimeout(function(){conn.classList.add('drawn');},150);},0.3);
-  });
-  /* nav active */
-  var serviceSubPages=['seo','paid','social','email','opd'];
-  function setNavActive(id){
-    document.querySelectorAll('.nav-links li>a,.nav-links li>button').forEach(function(btn){
-      btn.classList.remove('nav-active');
-      var href=btn.getAttribute('href')||'';
-      var oc=btn.getAttribute('onclick')||'';
-      if(oc.indexOf("'"+id+"'")>-1)btn.classList.add('nav-active');
-      if(serviceSubPages.indexOf(id)>-1&&oc.indexOf('toggleDd')>-1)btn.classList.add('nav-active');
-    });
-  }
-  /* Dynamic page titles for SEO & UX */
-  var pageTitles={
-    home:'Qlarify Health | Healthcare Marketing Agency India',
-    video:'Video as Infrastructure | Qlarify Health',
-    seo:'Hospital SEO & Content Marketing | Qlarify Health',
-    paid:'Paid Media & Performance Marketing | Qlarify Health',
-    social:'Social Media Marketing for Hospitals | Qlarify Health',
-    email:'Email & WhatsApp Patient Communication | Qlarify Health',
-    opd:'OPD Growth Marketing | Qlarify Health',
-    about:'About Us | Qlarify Health',
-    contact:'Schedule a Call | Qlarify Health',
-    privacy:'Privacy Policy | Qlarify Health',
-    terms:'Terms & Conditions | Qlarify Health',
-    blog:'Insights & Resources | Qlarify Health',
-    'blog-hospital-marketing':'What is Hospital Marketing? | Qlarify Health',
-    'blog-opd-footfall':'How to Increase OPD Footfall | Qlarify Health',
-    'blog-video-marketing':'Video Marketing for Hospitals | Qlarify Health',
-    'blog-hospital-seo':'Hospital SEO Guide | Qlarify Health',
-    'blog-healthcare-agency':'Healthcare vs General Agency | Qlarify Health',
-    'blog-social-media-hospitals':'Social Media for Hospitals | Qlarify Health'
-  };
-  setNavActive('home');
-  var _sp2=showPage;
-  showPage=function(id){_sp2(id);setNavActive(id);if(pageTitles[id])document.title=pageTitles[id];};
-})();
-/* ─────────────────────────────────────────────────────
-   HERO H1 SLOT-MACHINE CYCLER  (clean rebuild)
-───────────────────────────────────────────────────── */
-(function () {
-  var h1 = document.getElementById('hero-h1');
-  if (!h1) return;
-  /* ── Entrance: fade+slide the whole H1 in ── */
-  setTimeout(function () { h1.classList.add('h1-in'); }, 80);
-  /* ── Slot machine: disabled when static headline is in place ── */
-  if (!document.getElementById('h1-slot1')) return;
-  /* ── Slot machine setup ── */
-  var CYCLE_MS  = 2400;   // time between word changes
-  var EASE      = 'cubic-bezier(0.4,0,0.2,1)';
-  var TRANS_MS  = 520;    // slide transition duration
-  var slots = [
-    { wrap: document.getElementById('h1-slot1'), track: document.getElementById('h1-track1') },
-    { wrap: document.getElementById('h1-slot2'), track: document.getElementById('h1-track2') },
-    { wrap: document.getElementById('h1-slot3'), track: document.getElementById('h1-track3') },
-  ];
-  /* Per-slot state */
-  slots.forEach(function (s) { s.idx = 0; });
-  /* ── Set slot wrapper height = one word height ── */
-  function fixHeight(s) {
-    var firstWord = s.track && s.track.querySelector('.h1-slot-word');
-    if (!firstWord) return;
-    var wh = firstWord.getBoundingClientRect().height;
-    if (wh > 4) s.wrap.style.height = wh + 'px';
-  }
-  /* Run after fonts are painted */
-  function initHeights() {
-    slots.forEach(fixHeight);
-  }
-  /* Use requestAnimationFrame to wait for first paint */
-  requestAnimationFrame(function () {
-    requestAnimationFrame(function () {
-      initHeights();
-      /* Re-check on resize */
-      window.addEventListener('resize', initHeights, { passive: true });
-    });
-  });
-  /* ── Advance one slot ── */
-  function advance(s) {
-    var words = s.track.querySelectorAll('.h1-slot-word');
-    var count = words.length;
-    if (count < 2) return;
-    /* Remove active underline from current */
-    words[s.idx].classList.remove('sw-active');
-    s.idx = (s.idx + 1) % count;
-    /* If looping back to 0: instant-reset then re-enable transition */
-    if (s.idx === 0) {
-      s.track.style.transition = 'none';
-      s.track.style.transform  = 'translateY(0)';
-      /* Force reflow so the instant reset takes effect */
-      void s.track.offsetHeight;
-      s.track.style.transition = 'transform ' + TRANS_MS + 'ms ' + EASE;
-      fixHeight(s);
-      words[0].classList.add('sw-active');
-      return;
-    }
-    /* Normal advance: slide up by idx * word-height */
-    var wh = s.wrap.offsetHeight;
-    s.track.style.transition = 'transform ' + TRANS_MS + 'ms ' + EASE;
-    s.track.style.transform  = 'translateY(-' + (s.idx * wh) + 'px)';
-    /* Mark new active word */
-    setTimeout(function () {
-      words[s.idx].classList.add('sw-active');
-    }, TRANS_MS * 0.6);
-  }
-  /* ── Enable transitions after first layout ── */
-  requestAnimationFrame(function () {
-    requestAnimationFrame(function () {
-      slots.forEach(function (s) {
-        s.track.style.transition = 'transform ' + TRANS_MS + 'ms ' + EASE;
-      });
-      /* Mark first words active */
-      slots.forEach(function (s) {
-        var first = s.track && s.track.querySelector('.h1-slot-word');
-        if (first) first.classList.add('sw-active');
-      });
-    });
-  });
-  /* ── Start cycling after H1 entrance ── */
-  var ENTRANCE_MS = 80 + 700; /* entrance delay + duration */
-  setTimeout(function () {
-    setInterval(function () {
-      advance(slots[0]);
-      setTimeout(function () { advance(slots[1]); }, 280);
-      setTimeout(function () { advance(slots[2]); }, 560);
-    }, CYCLE_MS);
-  }, ENTRANCE_MS);
-})();
-/* Service card scroll entrance */
-(function(){
-  var cards = document.querySelectorAll('.service-card');
-  var scObs = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if(e.isIntersecting){
-        e.target.classList.add('sc-visible');
-        scObs.unobserve(e.target);
-      }
-    });
-  }, {threshold: 0.1, rootMargin: '0px 0px 80px 0px'});
-  cards.forEach(function(c){ scObs.observe(c); });
-})();
-/* ═══════════════════════════════════════════════════
-   INFOGRAPHIC ANIMATIONS
-═══════════════════════════════════════════════════ */
-(function(){
-  'use strict';
-  function onVisible(el, cb, threshold) {
-    if (!el) return;
-    var io = new IntersectionObserver(function(entries) {
-      entries.forEach(function(e) {
-        if (e.isIntersecting) { cb(el); io.unobserve(el); }
-      });
-    }, { threshold: threshold || 0.25, rootMargin: '0px 0px 40px 0px' });
-    io.observe(el);
-  }
-  /* 1. SEO bar chart */
-  onVisible(document.getElementById('seo-chart'), function(el) {
-    el.querySelectorAll('.ig-bar').forEach(function(bar) {
-      var w = bar.getAttribute('data-w');
-      if (w) {
-        requestAnimationFrame(function() {
-          bar.style.width = w + '%';
-        });
-      }
-    });
-  }, 0.2);
-  /* 2. Social funnel */
-  onVisible(document.getElementById('social-funnel'), function(el) {
-    el.classList.add('ig-animated');
-    el.querySelectorAll('.ig-funnel-step').forEach(function(s) {
-      s.classList.add('ig-visible');
-    });
-  }, 0.2);
-  /* 3. Email circle stats */
-  onVisible(document.getElementById('email-stats'), function(el) {
-    el.querySelectorAll('.ig-circle-fill').forEach(function(circle) {
-      var pct = parseFloat(circle.getAttribute('data-pct')) || 0;
-      /* circumference = 2πr = 2 * π * 32 ≈ 201 */
-      var circumference = 201;
-      var offset = circumference - (Math.min(pct / 100, 1) * circumference);
-      requestAnimationFrame(function() {
-        circle.style.strokeDashoffset = offset;
-      });
-    });
-  }, 0.3);
-  /* 4. About timeline */
-  onVisible(document.getElementById('ab-timeline'), function(el) {
-    el.classList.add('tl-visible');
-  }, 0.15);
-})();
-/* Animate comparison bars on scroll */
-(function(){
-  var wrap = document.querySelector('.pm-compare-visual');
-  if (!wrap) return;
-  var io = new IntersectionObserver(function(entries){
-    if (!entries[0].isIntersecting) return;
-    wrap.querySelectorAll('.pm-cv-bar').forEach(function(bar){
-      var w = bar.getAttribute('data-w');
-      if (w) requestAnimationFrame(function(){ bar.style.width = w + '%'; });
-    });
-    io.unobserve(wrap);
-  }, { threshold: 0.2 });
-  io.observe(wrap);
-})();
 /* ══════════════════════════════════════════════════════
    UX IMPROVEMENTS — Floating CTA + Mobile Nav Overlay + Form Validation
 ══════════════════════════════════════════════════════ */
 /* Floating CTA — create and manage visibility */
 (function(){
-  var fc = document.createElement('button');
+  var fc=document.createElement('button');fc.type='button';
   fc.id = 'float-cta';
   fc.setAttribute('aria-label','Schedule a Call');
   fc.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013 13.13a19.79 19.79 0 01-3.07-8.67A2 2 0 011.95 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.12 9.91a16 16 0 006 6l1.19-1.19a2 2 0 012.11-.45c.908.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg> Schedule a Call';
@@ -804,77 +447,6 @@ window.addEventListener('popstate',function(){
     });
   });
 })();
-/* ── Video Journey Prog: scroll trigger ── */
-(function(){
-  var prog = document.getElementById('vj-prog');
-  if(!prog) return;
-  var cards = prog.querySelectorAll('.vj-ps');
-  var done = false;
-  var obs = new IntersectionObserver(function(entries){
-    if(done) return;
-    entries.forEach(function(e){
-      if(e.isIntersecting){ done=true; cards.forEach(function(c){ c.classList.add('vjs-in'); }); }
-    });
-  }, {threshold:0.3});
-  obs.observe(prog);
-  cards.forEach(function(c){
-    c.addEventListener('mouseenter', function(){ cards.forEach(function(x){x.classList.remove('vjs-on');}); c.classList.add('vjs-on'); });
-    c.addEventListener('mouseleave', function(){ c.classList.remove('vjs-on'); });
-  });
-})();
-/* ── Patient Acquisition Engine: scroll trigger + count-up + hover ── */
-(function(){
-  var funnel = document.getElementById('pae-funnel');
-  var bar    = document.getElementById('pae-bar');
-  if(!funnel) return;
-  var stages   = funnel.querySelectorAll('.pae-stage');
-  var animated = false;
-  function easeOut(t){ return 1 - Math.pow(1-t, 3); }
-  function countUp(el, target, suffix, prefix, duration){
-    var start = performance.now();
-    function step(now){
-      var p = Math.min((now - start) / duration, 1);
-      el.textContent = (prefix||'') + Math.round(easeOut(p) * target) + (suffix||'');
-      if(p < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-  function runAnimation(){
-    if(animated) return;
-    animated = true;
-    stages.forEach(function(s){ s.classList.add('qs-entered'); });
-    setTimeout(function(){ if(bar) bar.classList.add('qs-animate'); }, 300);
-    var nums = funnel.querySelectorAll('.pae-num[data-target]');
-    nums.forEach(function(el, i){
-      setTimeout(function(){
-        var target = parseInt(el.getAttribute('data-target'), 10);
-        var suffix = el.getAttribute('data-suffix') || '';
-        var prefix = el.getAttribute('data-prefix') || '';
-        countUp(el, target, suffix, prefix, 900);
-      }, 200 + i * 140);
-    });
-  }
-  var obs = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){ if(e.isIntersecting) runAnimation(); });
-  }, { threshold: 0.25 });
-  obs.observe(funnel);
-  // hover: set active class, highlight matching bar label
-  var labels = document.querySelectorAll('.pae-bar-label');
-  stages.forEach(function(s){
-    s.addEventListener('mouseenter', function(){
-      stages.forEach(function(x){ x.classList.remove('qs-active'); });
-      labels.forEach(function(l){ l.classList.remove('qs-active-label'); });
-      s.classList.add('qs-active');
-      var idx = parseInt(s.getAttribute('data-stage'), 10);
-      if(labels[idx]) labels[idx].classList.add('qs-active-label');
-    });
-    s.addEventListener('mouseleave', function(){
-      s.classList.remove('qs-active');
-      labels.forEach(function(l){ l.classList.remove('qs-active-label'); });
-    });
-  });
-})();
-
 /* ── Video Gap Analysis Matrix ── */
 (function(){
   var gapData = {
@@ -898,45 +470,27 @@ window.addEventListener('popstate',function(){
   var isAfter = false;
 
   function renderMatrix(state){
-    var tbody = document.getElementById('gap-tbody');
-    if(!tbody) return;
-    var rows = gapData[state];
-    var html = '';
-    var totalVids = 0, totalGaps = 0;
+    var tbody=document.getElementById('gap-tbody');if(!tbody)return;
+    var rows=gapData[state],html='',totalVids=0,totalGaps=0;
     rows.forEach(function(r){
-      html += '<tr>';
-      html += '<td style="padding:10px 14px;font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap;">' + r.name + '</td>';
+      html+='<tr><th scope="row">'+r.name+'</th>';
       r.cells.forEach(function(v){
-        var bg, clr, icon;
-        if(v >= 3){ bg='rgba(39,174,96,.12)'; clr='#27ae60'; icon='✓ '+v; }
-        else if(v >= 1){ bg='rgba(243,156,18,.1)'; clr='#e67e22'; icon='◐ '+v; }
-        else { bg='rgba(192,57,43,.06)'; clr='#c0392b'; icon='✕'; totalGaps++; }
-        totalVids += v;
-        html += '<td style="padding:10px 14px;text-align:center;background:'+bg+';border-radius:6px;"><span style="font-size:13px;font-weight:600;color:'+clr+';">'+icon+'</span></td>';
+        var cls=v>=3?'gap-good':v>=1?'gap-part':'gap-none';
+        var label=v>=3?'Covered '+v:v>=1?'Partial '+v:'Gap';
+        if(v===0)totalGaps++;totalVids+=v;
+        html+='<td><span class="gap-cell '+cls+'">'+label+'</span></td>';
       });
-      html += '</tr>';
+      html+='</tr>';
     });
-    tbody.innerHTML = html;
-    var statsEl = document.getElementById('gap-stats');
-    if(statsEl){
-      if(state === 'before'){
-        statsEl.innerHTML = totalVids + ' videos found · <span style="color:#c0392b;">' + totalGaps + ' journey gaps</span>';
-      } else {
-        statsEl.innerHTML = (totalVids) + ' videos · <span style="color:#27ae60;">0 gaps — full coverage</span>';
-      }
-    }
+    tbody.innerHTML=html;
+    var stats=document.getElementById('gap-stats');
+    if(stats)stats.textContent=state==='before'?totalVids+' videos found · '+totalGaps+' journey gaps':totalVids+' videos · 0 gaps — full coverage';
   }
-
-  window.toggleGapMatrix = function(){
-    isAfter = !isAfter;
-    renderMatrix(isAfter ? 'after' : 'before');
-    var label = document.getElementById('gap-label');
-    var btn = document.getElementById('gap-toggle');
-    if(label) label.textContent = isAfter ? 'After Qlarify' : 'Before Qlarify';
-    if(btn){
-      btn.textContent = isAfter ? '← Show Before Qlarify' : 'Show After Qlarify →';
-      btn.style.background = isAfter ? '#27ae60' : '';
-    }
+  window.toggleGapMatrix=function(){
+    isAfter=!isAfter;renderMatrix(isAfter?'after':'before');
+    var label=document.getElementById('gap-label'),btn=document.getElementById('gap-toggle');
+    if(label)label.textContent=isAfter?'After Qlarify':'Before Qlarify';
+    if(btn){btn.textContent=isAfter?'← Show Before Qlarify':'Show After Qlarify →';btn.classList.toggle('is-after',isAfter);}
   };
 
   // Initial render
@@ -944,38 +498,22 @@ window.addEventListener('popstate',function(){
 })();
 
 /* ── Specialty Tab Switcher ── */
-window.switchSpec = function(spec){
-  var tabs = document.querySelectorAll('.vi-spec-tab');
-  var panels = document.querySelectorAll('.vi-spec-panel');
-  tabs.forEach(function(t){
-    if(t.getAttribute('data-spec') === spec){
-      t.classList.add('active');
-      t.style.background = 'var(--rust)';
-      t.style.color = 'white';
-      t.style.borderColor = 'var(--rust)';
-    } else {
-      t.classList.remove('active');
-      t.style.background = 'white';
-      t.style.color = 'var(--ink-light)';
-      t.style.borderColor = 'var(--border)';
-    }
-  });
-  panels.forEach(function(p){
-    if(p.getAttribute('data-spec') === spec){
-      p.classList.add('active');
-      p.style.display = '';
-      // Re-apply grid for ortho (inline) or show inner grid for others
-      if(spec === 'ortho'){
-        p.style.display = 'grid';
-      } else {
-        p.style.display = 'block';
-      }
-    } else {
-      p.classList.remove('active');
-      p.style.display = 'none';
-    }
-  });
+window.switchSpec=function(spec){
+  var tabs=document.querySelectorAll('.vi-spec-tab'),panels=document.querySelectorAll('.vi-spec-panel');
+  tabs.forEach(function(t){var active=t.getAttribute('data-spec')===spec;t.classList.toggle('active',active);t.setAttribute('aria-selected',String(active));t.tabIndex=active?0:-1;});
+  panels.forEach(function(p){var active=p.getAttribute('data-spec')===spec;p.classList.toggle('active',active);p.hidden=!active;});
 };
+(function(){
+  var list=document.querySelector('.vi-spec-tabs');if(!list)return;
+  list.addEventListener('keydown',function(e){
+    if(['ArrowRight','ArrowLeft','Home','End'].indexOf(e.key)===-1)return;
+    var tabs=Array.from(list.querySelectorAll('[role="tab"]'));if(!tabs.length)return;
+    var i=tabs.indexOf(document.activeElement);if(i===-1)return;
+    e.preventDefault();
+    if(e.key==='Home')i=0;else if(e.key==='End')i=tabs.length-1;else i=(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;
+    tabs[i].focus();tabs[i].click();
+  });
+})();
 /* ──────────────────────────────────────────────────────────────────────
    QH Analytics Layer — dataLayer pushes for GA4 via GTM (GTM-535KTHSM).
    All events use snake_case names + event-scoped params:
@@ -1197,6 +735,7 @@ window.switchSpec = function(spec){
       var val = (el.type === 'checkbox') ? el.checked : (el.value || '').trim();
       var valid = !!val;
       if (el.type === 'email') valid = valid && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+      el.setAttribute('aria-invalid',String(!valid));
       if (group) {
         group.classList.remove('has-error','is-valid');
         group.classList.add(valid ? 'is-valid' : 'has-error');
@@ -1229,12 +768,12 @@ window.switchSpec = function(spec){
     var hospitalLine = data.hospital ? ' for <strong>' + data.hospital + '</strong>' : '';
     card.innerHTML =
       '<div style="text-align:center;padding:8px 0;">'
-      + '<div style="width:56px;height:56px;border-radius:50%;background:var(--rust-pale);color:var(--rust);display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 16px;">✓</div>'
+      + '<div style="width:56px;height:56px;border-radius:50%;background:var(--rust-pale);color:var(--accent-text);display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 16px;">✓</div>'
       + '<div style="font-family:\'Source Serif 4\',serif;font-size:26px;font-weight:700;line-height:1.15;color:var(--ink);margin-bottom:10px;">' + greeting + '</div>'
       + '<p style="font-size:15px;color:var(--ink-light);line-height:1.65;max-width:340px;margin:0 auto 8px;">Your audit request' + hospitalLine + ' is confirmed.</p>'
-      + '<p style="font-size:13px;color:var(--ink-light);line-height:1.6;max-width:320px;margin:0 auto 22px;">We\'ll review your digital presence and send a written report — specific to your specialty mix, city, and competitors — to <strong>' + (data.email || 'your inbox') + '</strong> within 48 hours.</p>'
+      + '<p style="font-size:13px;color:var(--ink-light);line-height:1.6;max-width:320px;margin:0 auto 22px;">We\'ll review your digital presence and send a written report — specific to your specialty mix, city, and competitors — to <strong>' + (data.email || 'your inbox') + '</strong> within 5 business days.</p>'
       + '<a href="' + buildWaUrl(data) + '" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:100px;background:var(--ink);color:#fff;text-decoration:none;font-size:13px;font-weight:600;margin-bottom:14px;">Message us on WhatsApp →</a>'
-      + '<p style="font-family:\'JetBrains Mono\',monospace;font-size:10px;color:var(--ink-light);text-transform:uppercase;letter-spacing:.1em;margin:0;">Report in 48 hrs · No commitment</p>'
+      + '<p style="font-family:var(--font-body);font-size:10px;color:var(--ink-light);text-transform:uppercase;letter-spacing:.1em;margin:0;">Report in 5 business days · No commitment</p>'
       + '</div>';
   }
   function showFallback(form, data, status) {
@@ -1244,7 +783,7 @@ window.switchSpec = function(spec){
       '<div style="color:#b32424;margin-bottom:8px;">'
       + (status || 'Couldn\'t send right now.')
       + '</div>'
-      + '<a href="' + buildWaUrl(data) + '" target="_blank" rel="noopener" style="color:var(--rust);font-weight:600;text-decoration:underline;text-underline-offset:3px;">Send via WhatsApp instead →</a>';
+      + '<a href="' + buildWaUrl(data) + '" target="_blank" rel="noopener" style="color:var(--accent-text);font-weight:600;text-decoration:underline;text-underline-offset:3px;">Send via WhatsApp instead →</a>';
   }
   function submit(form) {
     var btn = form.querySelector('.qh-lead-submit');
@@ -1318,6 +857,7 @@ window.switchSpec = function(spec){
     var val = (el.type === 'checkbox') ? el.checked : (el.value || '').trim();
     var valid = !!val;
     if (el.type === 'email') valid = valid && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+    el.setAttribute('aria-invalid',String(!valid));
     group.classList.remove('has-error','is-valid');
     group.classList.add(valid ? 'is-valid' : 'has-error');
   }, true);
@@ -1344,11 +884,12 @@ window.switchSpec = function(spec){
       var v  = (el.tagName==='SELECT'?el.value:el.value||'').trim();
       var valid = !!v;
       if(id==='af-email') valid = valid && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+      el.setAttribute('aria-invalid',String(!valid));
       g.classList.toggle('has-error', !valid);
       if(!valid) ok = false;
     });
     var ce = document.getElementById('af-consent-error');
-    ce.style.display = consent ? 'none' : 'block';
+    ce.hidden = consent;ce.closest('.form-group').classList.toggle('has-error',!consent);document.getElementById('af-consent').setAttribute('aria-invalid',String(!consent));
     if(!consent) ok = false;
     if(!ok) return;
 
@@ -1370,19 +911,19 @@ window.switchSpec = function(spec){
     .then(function(r){ return r.json(); })
     .then(function(data){
       if (data && data.success) {
-        form.style.display = 'none';
-        document.getElementById('af-success').style.display = 'block';
+        form.hidden = true;
+        document.getElementById('af-success').hidden = false;
         window.qhTrack && qhTrack('lead_form_submit',{ form_id:'audit-form', form_location:'audit', lead_type:'audit' });
       } else {
         btn.disabled = false;
         btn.textContent = 'Book your free Video ROI Audit →';
-        document.getElementById('af-fallback').style.display = 'block';
+        document.getElementById('af-fallback').hidden = false;
       }
     })
     .catch(function(){
       btn.disabled = false;
       btn.textContent = 'Book your free Video ROI Audit →';
-      document.getElementById('af-fallback').style.display = 'block';
+      document.getElementById('af-fallback').hidden = false;
     });
   });
 })();
@@ -1391,3 +932,16 @@ document.addEventListener('DOMContentLoaded', function(){
   var pg = document.querySelector('.page.active');
   if (pg) { placeTopLeadForm(pg); placeArticleCta(pg); }
 });
+
+/* qh-accessibility */
+(function(){
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Escape')return;
+    var open=document.querySelector('.has-dd.dd-open');
+    if(open){var btn=open.querySelector('button');open.classList.remove('dd-open');setDropdownState(open,false);if(btn)btn.focus();}
+    if(document.getElementById('nav-links').classList.contains('mobile-open'))closeMobile(true);
+  });
+  document.addEventListener('focusin',function(e){
+    if(document.body.classList.contains('menu-open')&&!e.target.closest('#main-nav'))closeMobile(false);
+  });
+})();

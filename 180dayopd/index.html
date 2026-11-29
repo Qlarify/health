@@ -48,11 +48,10 @@
 <meta name="geo.region" content="IN-KA" />
 <meta name="geo.placename" content="Bengaluru" />
 
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="dns-prefetch" href="https://api.web3forms.com" />
 <link rel="dns-prefetch" href="https://qlarify.health" />
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
 <!-- Structured data: Organization -->
 <script type="application/ld+json">
@@ -106,14 +105,17 @@
 }
 </script>
 <style>
+  @font-face{font-family:'Plus Jakarta Sans';src:url('/fonts/plus-jakarta-sans-latin.woff2') format('woff2');font-weight:200 800;font-style:normal;font-display:swap;}
+  @font-face{font-family:'Source Serif 4';src:url('/fonts/source-serif-4-latin.woff2') format('woff2');font-weight:200 900;font-style:normal;font-display:swap;}
   :root {
+    --font-body:'Plus Jakarta Sans',sans-serif;--font-display:'Source Serif 4',serif;--rust-text:#9C472F;
     --cream: #f5f5f0;
     --cream-grad: #edf2f7;
     --cream-warm: #fef8f3;
     --ink: #163460;
     --ink-deep: #0e2647;
     --ink-85: rgba(22, 52, 96, 0.85);
-    --ink-60: rgba(22, 52, 96, 0.6);
+    --ink-60: rgba(22, 52, 96, 0.78);
     --rust: #e8835f;
     --rust-dk: #c96830;
     --rust-deep: #a8501e;
@@ -121,7 +123,7 @@
     --rust-border: #f0c8a8;
     --border: #d0dde8;
     --border-light: #e8eef4;
-    --slate: #5a7a94;
+    --slate: #526174;
     --white: #ffffff;
     --off: #fafcfe;
     --shadow-card: 0 2px 4px rgba(15, 37, 71, 0.04), 0 12px 32px -8px rgba(15, 37, 71, 0.10);
@@ -135,7 +137,7 @@
   html, body { margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body {
-    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    font-family: var(--font-body);
     color: var(--ink);
     background: var(--cream);
     -webkit-font-smoothing: antialiased;
@@ -143,11 +145,11 @@
     line-height: 1.6;
   }
   .h-serif {
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: var(--font-display);
     letter-spacing: -0.4px;
     line-height: 1.08;
   }
-  .h-serif em { font-style: italic; color: var(--rust); font-weight: 700; }
+  .h-serif em { font-style: italic; color: var(--rust-text); font-weight: 700; }
   .container { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
   a { transition: color 0.18s ease; color: var(--ink); }
 
@@ -166,7 +168,7 @@
   }
   .brand svg { height: 42px; width: auto; display: block; }
   .brand .tag {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-body);
     font-weight: 500; font-size: 11px; color: var(--slate);
     letter-spacing: 0.12em; text-transform: uppercase;
     padding-left: 14px; border-left: 1px solid var(--border);
@@ -183,7 +185,7 @@
   .nav-links a:hover { color: var(--ink); }
   .header-cta {
     display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px; border-radius: 999px;
-    background: linear-gradient(160deg, var(--rust), var(--rust-dk));
+    background: var(--rust-text);
     color: var(--white); text-decoration: none; font-weight: 600; font-size: 13.5px;
     box-shadow: 0 4px 16px -4px rgba(232, 131, 95, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18);
     transition: all 0.2s ease; letter-spacing: 0.01em;
@@ -215,7 +217,7 @@
     padding: 7px 14px;
     background: linear-gradient(135deg, #fff5ed, var(--rust-pale));
     border: 1px solid var(--rust-border); border-radius: 999px;
-    font-size: 11.5px; color: var(--rust-dk); font-weight: 700; letter-spacing: 0.07em;
+    font-size: 11.5px; color: var(--rust-text); font-weight: 700; letter-spacing: 0.07em;
     text-transform: uppercase;
   }
   .chip .dot {
@@ -234,7 +236,7 @@
     font-size: 60px; margin: 0 0 22px; color: var(--ink);
     font-weight: 700; line-height: 1.04; letter-spacing: -1.4px;
   }
-  .hero h1 em { font-style: italic; color: var(--rust); font-weight: 700; }
+  .hero h1 em { font-style: italic; color: var(--rust-text); font-weight: 700; }
   .hero-lede {
     font-size: 18.5px; color: var(--ink-85); margin: 0 0 16px;
     line-height: 1.55; max-width: 540px;
@@ -250,7 +252,7 @@
   .btn-primary {
     display: inline-flex; align-items: center; gap: 10px;
     padding: 14px 28px;
-    background: linear-gradient(160deg, var(--rust), var(--rust-dk));
+    background: var(--rust-text);
     color: var(--white); border-radius: 999px;
     font-weight: 600; font-size: 14.5px;
     text-decoration: none; letter-spacing: 0.01em;
@@ -276,7 +278,7 @@
   }
   .hero-meta-item { display: flex; flex-direction: column; gap: 2px; }
   .hero-meta-num {
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: var(--font-display);
     font-size: 26px; color: var(--ink); font-weight: 700; line-height: 1;
   }
   .hero-meta-label {
@@ -300,11 +302,11 @@
     border-radius: 0 0 3px 3px;
   }
   .form-eyebrow {
-    font-size: 11px; font-weight: 700; color: var(--rust-dk);
+    font-size: 11px; font-weight: 700; color: var(--rust-text);
     letter-spacing: 0.14em; text-transform: uppercase; margin: 4px 0 10px;
   }
   .form-title {
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: var(--font-display);
     font-size: 24px; color: var(--ink); font-weight: 700; line-height: 1.15;
     margin: 0 0 6px; letter-spacing: -0.4px;
   }
@@ -315,6 +317,7 @@
   .field label { font-size: 12px; font-weight: 600; color: var(--ink); letter-spacing: 0.02em; }
   .field input, .field select {
     font-family: inherit;
+    min-height: 44px;
     padding: 10px 13px;
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
@@ -323,7 +326,7 @@
     transition: all 0.18s ease;
   }
   .field input:focus, .field select:focus {
-    outline: none; border-color: var(--rust);
+    outline: none; border-color: var(--rust-text);
     background: var(--white);
     box-shadow: 0 0 0 3px rgba(232, 131, 95, 0.12);
   }
@@ -336,7 +339,7 @@
   .form-consent input { margin-top: 3px; flex-shrink: 0; }
   .form-submit {
     width: 100%; padding: 13px 22px;
-    background: linear-gradient(160deg, var(--rust), var(--rust-dk));
+    background: var(--rust-text);
     color: var(--white); border: 0; border-radius: var(--radius-sm);
     font-family: inherit; font-weight: 600; font-size: 14px;
     cursor: pointer; letter-spacing: 0.01em;
@@ -352,16 +355,16 @@
   section.band-tight { padding: 64px 0; }
   .eyebrow {
     display: inline-block;
-    font-size: 11.5px; font-weight: 700; color: var(--rust-dk);
+    font-size: 11.5px; font-weight: 700; color: var(--rust-text);
     letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 14px;
   }
   h2.section-title {
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: var(--font-display);
     font-size: 42px; color: var(--ink); font-weight: 700; line-height: 1.1;
     letter-spacing: -0.8px; margin: 0 0 18px;
     max-width: 760px;
   }
-  h2.section-title em { font-style: italic; color: var(--rust); }
+  h2.section-title em { font-style: italic; color: var(--rust-text); }
   .section-lede {
     font-size: 17px; color: var(--ink-85); max-width: 720px;
     margin: 0 0 40px; line-height: 1.55;
@@ -376,11 +379,11 @@
   .trust-headline {
     text-align: center;
     max-width: 880px; margin: 0 auto 6px;
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: var(--font-display);
     font-size: 24px; color: var(--ink); font-weight: 600;
     line-height: 1.35; letter-spacing: -0.3px;
   }
-  .trust-headline em { font-style: italic; color: var(--rust); font-weight: 600; }
+  .trust-headline em { font-style: italic; color: var(--rust-text); font-weight: 600; }
   .trust-sub {
     text-align: center;
     font-size: 14px; color: var(--slate);
@@ -418,14 +421,14 @@
     font-size: 13px; color: var(--slate);
   }
   .trust-meta-item strong {
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: var(--font-display);
     font-size: 20px; color: var(--ink); font-weight: 700;
     letter-spacing: -0.3px;
   }
 
   /* ─── About section (3 cards) ─── */
   .about { background: linear-gradient(180deg, var(--cream) 0%, var(--cream-warm) 100%); padding: 96px 0; }
-  .about .section-title em { color: var(--rust); }
+  .about .section-title em { color: var(--rust-text); }
   .about-grid {
     display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 32px;
   }
@@ -449,18 +452,18 @@
     border-radius: var(--radius-md) var(--radius-md) 0 0;
   }
   .about-card .label {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 11px; font-weight: 700; color: var(--rust-dk);
+    font-family: var(--font-body);
+    font-size: 11px; font-weight: 700; color: var(--rust-text);
     letter-spacing: 0.15em; text-transform: uppercase; margin: 6px 0 10px;
   }
   .about-card h3 {
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: var(--font-display);
     font-size: 26px; color: var(--ink); font-weight: 700;
     margin: 0 0 14px; line-height: 1.2; letter-spacing: -0.4px;
   }
   .about-card .stat {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 36px; color: var(--rust-dk); font-weight: 700;
+    font-family: var(--font-display);
+    font-size: 36px; color: var(--rust-text); font-weight: 700;
     line-height: 1; margin-bottom: 6px;
   }
   .about-card .stat-label {
@@ -478,9 +481,9 @@
 
   /* ─── Problem section (dark) ─── */
   .problem { background: var(--ink); color: var(--white); padding: 88px 0; }
-  .problem .eyebrow { color: var(--rust); }
+  .problem .eyebrow { color: var(--rust-text); }
   .problem h2.section-title { color: var(--white); }
-  .problem h2.section-title em { color: var(--rust); }
+  .problem h2.section-title em { color: var(--rust-text); }
   .problem .section-lede { color: rgba(255, 255, 255, 0.78); }
   .problem-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 24px; }
   .problem-card {
@@ -490,7 +493,7 @@
     padding: 28px 26px;
   }
   .problem-card h3 {
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: var(--font-display);
     font-size: 22px; font-weight: 600; color: var(--white);
     margin: 0 0 12px; line-height: 1.2; letter-spacing: -0.2px;
   }
@@ -522,11 +525,11 @@
     background: linear-gradient(90deg, var(--rust), var(--rust-dk));
   }
   .phase-label {
-    font-size: 11px; font-weight: 700; color: var(--rust-dk);
+    font-size: 11px; font-weight: 700; color: var(--rust-text);
     letter-spacing: 0.14em; text-transform: uppercase; margin: 6px 0 8px;
   }
   .phase-title {
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: var(--font-display);
     font-size: 22px; color: var(--ink); font-weight: 700; line-height: 1.2;
     margin: 0 0 14px; letter-spacing: -0.3px;
   }
@@ -538,7 +541,7 @@
     border-top: 1px solid var(--border-light);
     font-size: 13px; color: var(--ink); font-weight: 600; line-height: 1.5;
   }
-  .phase-focus strong { color: var(--rust-dk); font-weight: 700; }
+  .phase-focus strong { color: var(--rust-text); font-weight: 700; }
 
   /* ─── Milestones strip ─── */
   .milestones {
@@ -554,8 +557,8 @@
     padding: 20px 18px;
   }
   .mile-week {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 13.5px; color: var(--rust-dk); font-weight: 700;
+    font-family: var(--font-display);
+    font-size: 13.5px; color: var(--rust-text); font-weight: 700;
     letter-spacing: 0.04em; margin-bottom: 8px;
     font-style: italic;
   }
@@ -569,10 +572,10 @@
     border-bottom: 1px solid var(--rust-border);
     padding: 80px 0;
   }
-  .commitment .eyebrow { color: var(--rust-deep); }
-  .commitment h2.section-title em { color: var(--rust-dk); }
+  .commitment .eyebrow { color: var(--rust-text); }
+  .commitment h2.section-title em { color: var(--rust-text); }
   .commitment-quote {
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: var(--font-display);
     font-style: italic;
     font-size: 22px; color: var(--ink); font-weight: 500;
     line-height: 1.5; letter-spacing: -0.2px;
@@ -586,8 +589,8 @@
     padding: 22px 22px;
   }
   .gate-day {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 28px; color: var(--rust-dk); font-weight: 700;
+    font-family: var(--font-display);
+    font-size: 28px; color: var(--rust-text); font-weight: 700;
     line-height: 1; margin-bottom: 8px;
   }
   .gate p { font-size: 13.5px; color: var(--ink-85); line-height: 1.5; margin: 0; }
@@ -602,7 +605,7 @@
   .why-grid p {
     font-size: 16px; color: var(--ink-85); line-height: 1.7; margin: 0 0 16px;
   }
-  .why-grid p em { color: var(--rust-dk); font-style: italic; font-weight: 500; }
+  .why-grid p em { color: var(--rust-text); font-style: italic; font-weight: 500; }
   .why-channels {
     background: var(--white);
     border: 1px solid var(--border-light);
@@ -610,7 +613,7 @@
     padding: 28px 26px;
   }
   .why-channels h4 {
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: var(--font-display);
     font-size: 17px; color: var(--ink); font-weight: 700;
     margin: 0 0 16px; letter-spacing: -0.2px;
   }
@@ -633,13 +636,13 @@
   .step-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 30px; }
   .step { padding: 0 4px; }
   .step-num {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 13px; color: var(--rust-dk); font-weight: 700;
+    font-family: var(--font-display);
+    font-size: 13px; color: var(--rust-text); font-weight: 700;
     letter-spacing: 0.16em; margin-bottom: 12px; display: inline-block;
     border-top: 2px solid var(--rust); padding-top: 14px;
   }
   .step h3 {
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: var(--font-display);
     font-size: 22px; color: var(--ink); font-weight: 700;
     margin: 0 0 10px; line-height: 1.2;
   }
@@ -669,8 +672,8 @@
   details.faq-item summary::-webkit-details-marker { display: none; }
   details.faq-item summary::after {
     content: '+';
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 28px; color: var(--rust); font-weight: 400;
+    font-family: var(--font-display);
+    font-size: 28px; color: var(--rust-text); font-weight: 400;
     transition: transform 0.2s ease; line-height: 1;
   }
   details.faq-item[open] summary::after { content: '−'; }
@@ -678,7 +681,7 @@
     padding: 0 26px 22px;
     font-size: 14.5px; color: var(--ink-85); line-height: 1.65;
   }
-  details.faq-item .faq-body em { color: var(--rust-dk); font-style: italic; }
+  details.faq-item .faq-body em { color: var(--rust-text); font-style: italic; }
 
   /* ─── Final CTA ─── */
   .final-cta {
@@ -686,11 +689,11 @@
     padding: 90px 0; text-align: center;
   }
   .final-cta h2 {
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: var(--font-display);
     font-size: 46px; font-weight: 700; line-height: 1.08;
     letter-spacing: -0.8px; margin: 0 0 18px; color: var(--white);
   }
-  .final-cta h2 em { font-style: italic; color: var(--rust); }
+  .final-cta h2 em { font-style: italic; color: var(--rust-text); }
   .final-cta p {
     font-size: 17px; color: rgba(255, 255, 255, 0.78);
     max-width: 640px; margin: 0 auto 32px; line-height: 1.6;
@@ -699,7 +702,7 @@
     display: block; margin-top: 20px;
     font-size: 14px; color: rgba(255, 255, 255, 0.6);
   }
-  .final-cta .alt a { color: var(--rust); text-decoration: none; font-weight: 600; }
+  .final-cta .alt a { color: var(--rust-text); text-decoration: none; font-weight: 600; }
 
   /* ─── Footer ─── */
   footer { background: var(--ink-deep); color: rgba(255, 255, 255, 0.6); padding: 36px 0 26px; font-size: 13px; }
@@ -710,12 +713,12 @@
   .footer-brand { display: inline-flex; align-items: center; }
   .footer-brand svg { height: 36px; width: auto; display: block; }
   .footer-links { display: flex; gap: 22px; flex-wrap: wrap; }
-  .footer-links a { color: rgba(255, 255, 255, 0.7); text-decoration: none; font-size: 13px; }
-  .footer-links a:hover { color: var(--rust); }
+  .footer-links a { display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; color: rgba(255, 255, 255, 0.7); text-decoration: none; font-size: 13px; }
+  .footer-links a:hover { color: var(--rust-text); }
   .footer-meta {
     margin-top: 18px; padding-top: 18px;
     border-top: 1px solid rgba(255, 255, 255, 0.10);
-    font-size: 12px; color: rgba(255, 255, 255, 0.45);
+    font-size: 12px; color: rgba(255, 255, 255, 0.72);
     display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
   }
 
@@ -761,9 +764,16 @@
     .logo-grid img { max-height: 34px; }
     .trust-meta { gap: 18px; }
   }
+  .problem .eyebrow,.problem h2.section-title em,.final-cta h2 em,.final-cta .alt a,.footer-links a:hover{color:#F2A585;}
+  .skip-link{position:fixed;top:8px;left:16px;z-index:1000;padding:12px 18px;background:var(--ink);color:white;border-radius:8px;transform:translateY(-160%);text-decoration:none;}
+  .skip-link:focus{transform:none;}
+  main{display:block;}
+  button{min-height:44px;}
+  .brand,.header-cta,.nav-links a,.btn-primary,.btn-secondary,.footer-links a{min-height:44px;display:inline-flex;align-items:center;}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 
 <!-- ═════════════════════════════ Header -->
 <header>
@@ -792,6 +802,7 @@
     <a href="#audit" class="header-cta">Claim free audit →</a>
   </div>
 </header>
+<main id="main-content">
 
 <!-- ═════════════════════════════ Hero -->
 <section class="hero">
@@ -807,7 +818,7 @@
           A six-month patient acquisition sprint for single-unit hospitals in India. SEO, doctor brand, paid ads, patient re-engagement, Google reviews. The same patient-acquisition system the chains take for granted &mdash; built around <em>your</em> hospital and the city it serves.
         </p>
         <p class="hero-sub">
-          Not six services. <em style="color: var(--rust-dk); font-style: italic; font-weight: 600;">One system.</em> Measured monthly. Exit gates at Day 30, 60, and 90 if it isn't working. Start with a free 48-hour audit of how patients find your hospital online. No pitch attached.
+          Not six services. <em style="color: var(--rust-text); font-style: italic; font-weight: 600;">One system.</em> Measured monthly. Exit gates at Day 30, 60, and 90 if it isn't working. Start with a free 48-hour audit of how patients find your hospital online. No pitch attached.
         </p>
         <div class="hero-cta-row">
           <a href="#audit" class="btn-primary">Claim the free audit →</a>
@@ -888,7 +899,7 @@
         <button type="submit" class="form-submit" id="audit-submit">Send me my audit →</button>
         <div id="form-status" role="status" aria-live="polite" style="margin-top: 10px; font-size: 13px; line-height: 1.5;"></div>
         <div class="form-footer">
-          Prefer to chat? <strong><a href="https://wa.me/918147410751?text=Hi%2C%20I%27d%20like%20to%20know%20more%20about%20the%20180-Day%20OPD%20Engine%20for%20my%20hospital." onclick="if(window.gtag){window.gtag('event','whatsapp_click',{source:'qlarify.health/180dayopd'});}if(window.dataLayer){window.dataLayer.push({event:'whatsapp_click'});}" style="color: var(--rust-dk); text-decoration: none;">WhatsApp us →</a></strong>
+          Prefer to chat? <strong><a href="https://wa.me/918147410751?text=Hi%2C%20I%27d%20like%20to%20know%20more%20about%20the%20180-Day%20OPD%20Engine%20for%20my%20hospital." onclick="if(window.gtag){window.gtag('event','whatsapp_click',{source:'qlarify.health/180dayopd'});}if(window.dataLayer){window.dataLayer.push({event:'whatsapp_click'});}" style="color: var(--rust-text); text-decoration: none;">WhatsApp us →</a></strong>
         </div>
       </form>
     </div>
@@ -1209,6 +1220,7 @@
   </div>
 </section>
 
+</main>
 <!-- ═════════════════════════════ Footer -->
 <footer>
   <div class="container">

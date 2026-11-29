@@ -11,13 +11,14 @@
 
 const fs = require('fs');
 const path = require('path');
+const { execFileSync } = require('child_process');
 
 // ── Basic minifiers (no external deps) ────────────────────────────────────────
 function minifyCSS(css) {
   return css
     .replace(/\/\*[\s\S]*?\*\//g, '')       // remove comments
-    .replace(/\s*([{};:,>~+])\s*/g, '$1')   // strip spaces around punctuation
-    .replace(/\s*\n\s*/g, '')               // remove newlines
+    .replace(/\s*([{};,>~])\s*/g, '$1')    // preserve spaces around + and :
+    .replace(/\s*\n\s*/g, ' ')             // newlines become spaces
     .replace(/\s{2,}/g, ' ')               // collapse multiple spaces
     .replace(/;\}/g, '}')                  // remove trailing semicolons
     .trim();
@@ -676,23 +677,32 @@ function escapeHtml(str) {
 }
 
 // ── Critical CSS extraction ────────────────────────────────────────────────
-// Read source style.css and take the first 200 lines as critical above-the-fold
-// CSS (:root vars, body, nav, hero, buttons, anim initial states). This is
-// inlined into every page <head> so first paint is styled without waiting for
-// the full stylesheet network request.
+// Only the marked above-the-fold system is inlined. The build fails if the
+// shared nav or hero disappears, or if the slice has unbalanced braces.
 const _sourceCss = fs.readFileSync(path.join(__dirname, 'style.css'), 'utf8');
-const _cssLines = _sourceCss.split('\n');
-let CRITICAL_CSS = minifyCSS(_cssLines.slice(0, 200).join('\n'));
-// @keyframes pageIn is defined on line ~1568, outside the critical slice.
-// With animation-fill-mode:both the browser holds the element at opacity:0
-// the moment the deferred stylesheet defines the keyframe, then re-animates.
-// Lighthouse records that late repaint as LCP. Strip the animation reference
-// from the critical rule so the page is visible at full opacity from first paint.
-// The full stylesheet still carries the subtle fade-in for SPA page transitions.
-CRITICAL_CSS = CRITICAL_CSS.replace(
-  '.page.active{display:block;animation:pageIn .18s ease both}',
-  '.page.active{display:block}'
-);
+const criticalStart = _sourceCss.indexOf('/* critical:start */');
+const criticalEnd = _sourceCss.indexOf('/* critical:end */', criticalStart + 1);
+if (criticalStart === -1 || criticalEnd === -1) throw new Error('Critical CSS markers are missing');
+const criticalSource = _sourceCss.slice(criticalStart + '/* critical:start */'.length, criticalEnd);
+if (!criticalSource.includes('#main-nav') || !criticalSource.includes('.hero')) {
+  throw new Error('Critical CSS must contain the shared nav and hero');
+}
+function braceBalance(css) {
+  let depth = 0;
+  for (const char of css) {
+    if (char === '{') depth++;
+    if (char === '}') depth--;
+    if (depth < 0) return depth;
+  }
+  return depth;
+}
+if (braceBalance(criticalSource) !== 0 || braceBalance(_sourceCss) !== 0) {
+  throw new Error('CSS braces are unbalanced');
+}
+const CRITICAL_CSS = minifyCSS(criticalSource);
+if (/\.page\.active[^{}]*animation\s*:/.test(CRITICAL_CSS)) {
+  throw new Error('Critical CSS still contains a page activation animation');
+}
 console.log(`  ✓ Critical CSS: ${Math.round(CRITICAL_CSS.length / 1024 * 10) / 10}KB inlined`);
 
 // ── Build ──────────────────────────────────────────────────────────────────
@@ -710,7 +720,7 @@ let template = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
 // Each route's HTML keeps only its own <div id="page-X" class="page">…</div>
 // section, dropping the other 18. The shared <head>, <nav>, and <footer>
 // stay intact.
-const PAGE_OPEN_RE = /<div id="page-([a-z0-9-]+)" class="page[^"]*">/g;
+const PAGE_OPEN_RE = /<div\b(?=[^>]*\bid="page-([a-z0-9-]+)")(?=[^>]*\bclass="[^"]*\bpage\b[^"]*")[^>]*>/g;
 const __pageBlocks = [];
 let __m;
 while ((__m = PAGE_OPEN_RE.exec(template)) !== null) {
@@ -748,8 +758,8 @@ function buildHtmlForPage(id) {
   // Force the kept block to be the active page (regardless of how it was
   // marked in the template — only "home" carries class="page active" there).
   const activeBlock = block.replace(
-    /(<div id="page-[a-z0-9-]+" class="page)( active)?(">)/,
-    '$1 active$3'
+    /(<div\b(?=[^>]*\bid="page-[a-z0-9-]+")(?=[^>]*\bclass="[^"]*\bpage\b)[^>]*\bclass=")([^"]*)(")/,
+    (all, lead, classes, quote) => lead + classes.replace(/\bactive\b/g, '').trim() + ' active' + quote
   );
   return PREFIX + activeBlock + SUFFIX;
 }
@@ -1334,11 +1344,11 @@ for (const [id, meta] of Object.entries(pages)) {
     ).join('\n');
     const faqBlock =
       `<div class="faq-list" style="margin-top:40px;padding-top:28px;border-top:1px solid #c8d8e4;">` +
-      `<h2 style="font-family:'Playfair Display',serif;font-size:1.35rem;color:#1a4a6b;margin-bottom:20px;">Frequently Asked Questions</h2>` +
+      `<h2 class="article-h2">Frequently Asked Questions</h2>` +
       `<dl>${faqItems}\n</dl></div>\n`;
-    const relatedMarker = `<div style="margin-top:40px;padding-top:28px;border-top:1px solid #c8d8e4;">` +
-      `<p style="color:#1a4a6b;font-weight:600;margin-bottom:16px;">Related Articles</p>`;
-    html = html.replace(relatedMarker, faqBlock + relatedMarker);
+    const relatedPattern = /(<div\b[^>]*\bdata-related-articles[^>]*>)/;
+    if (!relatedPattern.test(html)) throw new Error(`Related-articles marker missing for ${id}`);
+    html = html.replace(relatedPattern, faqBlock + '$1');
   }
 
   if (serviceDefs[id]) {
@@ -1417,7 +1427,7 @@ for (const [id, meta] of Object.entries(pages)) {
 
 // ── Copy static assets ─────────────────────────────────────────────────────
 
-const assetDirs = ['logos', 'og-images'];
+const assetDirs = ['fonts', 'logos', 'og-images'];
 // Add 'videos' if the directory exists
 if (fs.existsSync(path.join(__dirname, 'videos'))) {
   assetDirs.push('videos');
@@ -1458,6 +1468,7 @@ for (const file of rootFiles) {
   } else if (file === 'main.js') {
     const minified = minifyJS(fs.readFileSync(src, 'utf8'));
     fs.writeFileSync(path.join(DIST, file), minified);
+    execFileSync(process.execPath, ['--check', path.join(DIST, file)], { stdio: 'inherit' });
     const orig = fs.statSync(src).size;
     console.log(`  ✓ ${file} minified (${Math.round(orig/1024)}KB → ${Math.round(minified.length/1024)}KB)`);
   } else {
