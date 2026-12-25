@@ -126,23 +126,23 @@ const pages = {
   },
   'ai-healthcare-video-production': {
     path: 'ai-healthcare-video-production',
-    title: "AI Healthcare Video Production — Clinical Storytelling at Scale | Qlarify Health",
-    desc: "AI-assisted healthcare video production for hospitals, clinics, and doctors — faster turnaround, consistent clinical quality, multi-language delivery, and the expert review that keeps every frame compliant and trustworthy."
+    title: "Digital Healthcare Video Production — Clinical Storytelling at Scale | Qlarify Health",
+    desc: "digitally assisted healthcare video production for hospitals, clinics, and doctors — faster turnaround, consistent clinical quality, multi-language delivery, and the expert review that keeps every frame compliant and trustworthy."
   },
   'ai-video-ads-hospitals': {
     path: 'ai-video-ads-hospitals',
-    title: "AI Video Ads for Hospitals — YouTube, Meta & Google Campaigns | Qlarify Health",
-    desc: "AI-assisted hospital video ads built for YouTube, Meta, and Google — performance content that earns patient trust before it asks for an appointment, with NMC and ASCI compliance built in."
+    title: "Digital Video Ads for Hospitals — YouTube, Meta & Google Campaigns | Qlarify Health",
+    desc: "digitally assisted hospital video ads built for YouTube, Meta, and Google — performance content that earns patient trust before it asks for an appointment, with NMC and ASCI compliance built in."
   },
   'ai-doctor-personal-branding': {
     path: 'ai-doctor-personal-branding',
-    title: "AI Doctor Personal Branding Videos — Clinical Authority at Scale | Qlarify Health",
-    desc: "AI-assisted doctor personal branding — one recorded session becomes months of authority content across YouTube, LinkedIn, Instagram, and patient education flows, reviewed for clinical accuracy before publication."
+    title: "Doctor Personal Branding Videos — Clinical Authority at Scale | Qlarify Health",
+    desc: "digitally assisted doctor personal branding — one recorded session becomes months of authority content across YouTube, LinkedIn, Instagram, and patient education flows, reviewed for clinical accuracy before publication."
   },
   'ai-patient-education-videos': {
     path: 'ai-patient-education-videos',
-    title: "AI Patient Education Videos — Clinical Accuracy at Hospital Scale | Qlarify Health",
-    desc: "AI-assisted patient education video libraries for Indian hospitals — pre-procedure, condition, post-operative, and multi-language content at a scale and cost traditional production cannot match."
+    title: "Digital Patient Education Videos — Clinical Accuracy at Hospital Scale | Qlarify Health",
+    desc: "digitally assisted patient education video libraries for Indian hospitals — pre-procedure, condition, post-operative, and multi-language content at a scale and cost traditional production cannot match."
   },
   'seo-delhi-ncr': {
     path: 'seo/delhi-ncr',
@@ -467,7 +467,7 @@ const pages = {
   'insights-hospital-digital-marketing-strategy-2026': {
     path: 'insights/hospital-digital-marketing-strategy-2026',
     title: 'Hospital Digital Marketing Strategy: The 2026 Playbook | Qlarify',
-    desc: 'The comprehensive hospital digital marketing strategy for 2026 — channel mix, paid media, SEO, patient CRM, analytics, and what AI search changes for hospitals.'
+    desc: 'The comprehensive hospital digital marketing strategy for 2026 — channel mix, paid media, SEO, patient CRM, analytics, and what answer search changes for hospitals.'
   },
   'insights-hospital-patient-experience-marketing': {
     path: 'insights/hospital-patient-experience-marketing',
@@ -539,10 +539,15 @@ const pages = {
     title: 'Hospital Marketing Compliance: NMC, ASCI, DPDP | Qlarify',
     desc: 'A practical compliance checklist for Indian hospital marketers — NMC professional conduct rules, ASCI advertising code, DPDP Act 2023 consent, and the documentation patterns that keep you out of trouble.'
   },
+  'insights-hospital-video-procurement-script-approval': {
+    path: 'insights/hospital-video-procurement-script-approval',
+    title: 'Hospital Video Procurement: Questions Before Script Approval | Qlarify',
+    desc: 'A practical script-approval checklist for hospital marketing and procurement teams — clinical review, evidence, consent, privacy, accessibility, rights, revisions and delivery.'
+  },
   'insights-aeo-geo-ai-search-hospitals-2026': {
     path: 'insights/aeo-geo-ai-search-hospitals-2026',
-    title: 'AEO/GEO: AI Search for Hospitals in 2026 | Qlarify',
-    desc: 'How Indian hospitals should optimise content for AI search engines — ChatGPT, Perplexity, Google AI Overviews. The structured-data, FAQPage, citation-target playbook for the post-blue-link era.'
+    title: 'AEO/GEO: Answer Search for Hospitals in 2026 | Qlarify',
+    desc: 'How Indian hospitals should optimise content for answer search engines — answer engines, answer engines, Google generated overviews. The structured-data, FAQPage, citation-target playbook for the post-blue-link era.'
   },
   'insights-hospital-call-centre-conversion-playbook': {
     path: 'insights/hospital-call-centre-conversion-playbook',
@@ -618,6 +623,186 @@ const pages = {
     path: 'calculator',
     title: 'Hospital Marketing Cost Calculator India — Cost per OPD | Qlarify Health',
     desc: 'Free interactive calculator for Indian hospital CMOs. Enter your marketing spend and OPD numbers — get your current cost per OPD compared against Indian benchmarks, plus tailored recommendations.'
+  },
+  tools: {
+    path: 'tools',
+    title: 'Free Hospital Marketing Tools — YouTube Analyzer & Website Audit | Qlarify Health',
+    desc: 'Free instant tools for Indian hospital CMOs — YouTube channel analyzer, website audit, and answer-search readiness. Scored results with the five fixes that matter most. No sign-up required.'
+  },
+  'tools-youtube-analyzer': {
+    path: 'tools/youtube-analyzer',
+    title: 'Hospital YouTube Channel Analyzer — Free Instant Audit | Qlarify Health',
+    desc: 'Free instant analysis of your hospital or doctor YouTube channel — upload consistency, view trend, top videos, title and packaging checklist, a score out of 100, and the five fixes that lift patient enquiries.'
+  },
+  'tools-website-audit': {
+    path: 'tools/website-audit',
+    title: 'Hospital Website Audit — Free Instant Health Check | Qlarify Health',
+    desc: 'Free instant audit of your hospital homepage — speed hints, page structure, trust schema, phone and booking paths — scored out of 100 with the five fixes that stop patients bouncing.'
+  },
+  'tools-ai-search-readiness': {
+    path: 'tools/ai-search-readiness',
+    title: 'Hospital Answer Search Readiness Check — Free Instant Tool | Qlarify Health',
+    desc: 'Free instant check of how well answer engines can read and quote your hospital website — discovery files, structured data, question-shaped content and citability, scored out of 100 with the five fixes that matter.'
+  },
+  'tools-doctor-brand-scorecard': {
+    path: 'tools/doctor-brand-scorecard',
+    title: 'Doctor Personal Brand Scorecard — Free 3-Minute Self-Assessment | Qlarify Health',
+    desc: 'Score your doctor brand in 3 minutes — 16 questions across Google, hospital bio, YouTube, Instagram and reviews. Instant score out of 100 with a 90-day plan focused on the cheapest wins.'
+  },
+  'tools-review-reply-helper': {
+    path: 'tools/review-reply-helper',
+    title: 'Hospital Google Review Reply Helper — Free Privacy-Safe Templates | Qlarify Health',
+    desc: 'Free rule-based reply templates for hospital Google reviews — praise, waiting time, staff conduct, billing and outcome complaints. Calm, specific, medical-privacy-safe wording with the reasoning behind every line.'
+  },
+  'tools-local-seo-checklist': {
+    path: 'tools/local-seo-checklist',
+    title: 'Hospital Local SEO Checklist India — 20 Points, Printable Report | Qlarify Health',
+    desc: 'Free 20-point local SEO checklist for Indian hospitals and clinics — NAP consistency, Google profile, structured data and location pages. Tick, score, print the fix list, re-check in 30 days.'
+  },
+  'tools-instagram-audit': {
+    path: 'tools/instagram-audit',
+    title: 'Hospital Instagram Profile Audit — Free 14-Point Self-Assessment | Qlarify Health',
+    desc: 'Free self-assessed Instagram audit for hospitals — bio, content, replies and consistency across 14 questions. Instant score out of 100, your seven fixes, and a printable report for the team.'
+  },
+  'tools-roi-calculator': {
+    path: 'tools/roi-calculator',
+    title: 'Hospital Marketing ROI Calculator — What a Lift Is Worth | Qlarify Health',
+    desc: 'Free ROI calculator for hospitals: enter your enquiries, conversion and average bill to see what a small lift is worth in rupees per month. Arithmetic on your own numbers — no promises of results.'
+  },
+  'tools-doctor-youtube-launch-kit': {
+    path: 'tools/doctor-youtube-launch-kit',
+    title: 'Doctor YouTube 30-Day Launch Kit — Free Rule-Based Generator | Qlarify Health',
+    desc: 'Pick a specialty and get a rule-based 30-day YouTube launch plan for doctors: week-by-week steps, eight ready-to-record titles from patient questions, and the thumbnail checklist. Free, no sign-up.'
+  },
+  'hi-tools-youtube-analyzer': {
+    path: 'hi/tools/youtube-analyzer',
+    title: 'हॉस्पिटल यूट्यूब चैनल एनालाइज़र — मुफ़्त ऑडिट टूल | Qlarify Health',
+    desc: 'आपके हॉस्पिटल या डॉक्टर यूट्यूब चैनल का मुफ़्त तुरंत विश्लेषण — अपलोड नियमितता, व्यू ट्रेंड, पैकेजिंग चेकलिस्ट, 100 में से स्कोर, और मरीज़ की पूछ बढ़ाने वाले पाँच सुधार।'
+  },
+  'hi-tools-local-seo-checklist': {
+    path: 'hi/tools/local-seo-checklist',
+    title: 'हॉस्पिटल लोकल SEO चेकलिस्ट — 20 पॉइंट, प्रिंट योग्य | Qlarify Health',
+    desc: 'भारतीय हॉस्पिटलों और क्लिनिकों के लिए मुफ़्त 20-पॉइंट लोकल SEO चेकलिस्ट — NAP, गूगल प्रोफ़ाइल, स्कीमा और लोकेशन पेज। टिक करें, स्कोर देखें, सुधार की लिस्ट प्रिंट करें।'
+  },
+  'hi-tools-review-reply-helper': {
+    path: 'hi/tools/review-reply-helper',
+    title: 'हॉस्पिटल गूगल रिव्यू रिप्लाई हेल्पर — मुफ़्त टेम्पलेट | Qlarify Health',
+    desc: 'हॉस्पिटल की गूगल रिव्यू के लिए मुफ़्त, नियम-आधारित रिप्लाई टेम्पलेट — तारीफ़, इंतज़ार, स्टाफ़, बिल और इलाज से जुड़ी शिकायतें। शांत, स्पष्ट, मेडिकल-प्राइवेसी सुरक्षित भाषा।'
+  },
+  'hi-tools-roi-calculator': {
+    path: 'hi/tools/roi-calculator',
+    title: 'हॉस्पिटल मार्केटिंग ROI कैलकुलेटर — सुधार की असली कीमत | Qlarify Health',
+    desc: 'अपनी पूछ, कन्वर्ज़न और औसत बिल डालें और देखें कि छोटा सुधार हर महीने कितने रुपये का है। आपके अपने आँकड़ों का गणित — कोई वादा नहीं, कोई दावा नहीं।'
+  },
+  'insights-youtube-channel-score-what-it-means': {
+    path: 'insights/youtube-channel-score-what-it-means',
+    title: 'What Your Hospital YouTube Score Actually Means | Qlarify Health',
+    desc: 'How to read a hospital YouTube channel score — consistency, momentum, title packaging, descriptions and reach, and the cheapest fix for each component when it is low.'
+  },
+  'insights-hospital-homepage-audit-checklist': {
+    path: 'insights/hospital-homepage-audit-checklist',
+    title: 'The Hospital Homepage Audit: What a First-Visit Patient Sees | Qlarify Health',
+    desc: 'Speed, the visible phone number, trust schema and the booking path — the four points where a hospital homepage converts or loses a first-visit patient in India.'
+  },
+  'insights-how-ai-search-picks-hospitals': {
+    path: 'insights/how-ai-search-picks-hospitals',
+    title: 'How Answer Search Decides Which Hospital to Quote | Qlarify Health',
+    desc: 'Answer engines quote the hospital whose pages answer the question in a format they can lift — discovery files, identity schema, question-shaped headings and citable depth decide it.'
+  },
+  'insights-doctor-brand-scorecard-explained': {
+    path: 'insights/doctor-brand-scorecard-explained',
+    title: 'The Doctor Brand Scorecard: What Each Check Is Worth | Qlarify Health',
+    desc: 'The sixteen doctor-brand checks trace the patient decision in order — find, verify, meet, remember, trust — and the cheapest wins sit in the first two stages.'
+  },
+  'insights-hospital-google-review-reply-guide': {
+    path: 'insights/hospital-google-review-reply-guide',
+    title: 'Replying to Hospital Google Reviews: The Safety Shortlist | Qlarify Health',
+    desc: 'Patients read your replies before your ratings. The five lines a hospital review reply must never cross — privacy, clinical detail, review-tied offers, public arguments, and who signs.'
+  },
+  'insights-hospital-local-seo-fix-list': {
+    path: 'insights/hospital-local-seo-fix-list',
+    title: 'The 20-Point Local SEO Fix List for Indian Hospitals | Qlarify Health',
+    desc: 'The map pack is won on plumbing: one NAP everywhere, a truthful Google profile, machine-readable schema, and one page per location — in that order.'
+  },
+  'insights-hospital-patient-acquisition-funnel': {
+    path: 'insights/hospital-patient-acquisition-funnel',
+    title: 'The Patient Acquisition Funnel Most Indian Hospitals Never Finish | Qlarify Health',
+    desc: 'The five stages of hospital patient acquisition — most hospitals build awareness and arrival, and lose patients in the unmeasured middle. How to instrument the whole funnel.'
+  },
+  'insights-hospital-seo-page-two-problem': {
+    path: 'insights/hospital-seo-page-two-problem',
+    title: "Why Your Hospital's SEO Stalls on Page Two | Qlarify Health",
+    desc: 'Three technical faults — unreadable identity, brochure content, one page for every keyword — explain most page-two hospitals. The audit-before-strategy fix, in order.'
+  },
+  'insights-hospital-youtube-first-90-days': {
+    path: 'insights/hospital-youtube-first-90-days',
+    title: 'From Doctor to Channel: The First 90 Days of a Hospital YouTube System | Qlarify Health',
+    desc: 'Two doctors, two conditions, eight videos, one fixed monthly hour — the 90-day version of a hospital YouTube system that survives the first HOD objection.'
+  },
+  'insights-hospital-review-velocity': {
+    path: 'insights/hospital-review-velocity',
+    title: 'The Review-Velocity Gap: How Many Google Reviews You Actually Need | Qlarify Health',
+    desc: 'Your review count is a stock; velocity is the flow. Ten new reviews a month, replied to, forever — the compliant ask and why recency beats rating.'
+  },
+  'insights-hospital-catchment-marketing': {
+    path: 'insights/hospital-catchment-marketing',
+    title: "Catchment Marketing: Winning 'Hospital Near Me' One Pincode at a Time | Qlarify Health",
+    desc: 'Patients travel 20 minutes for a fever and two hours for a bypass. Emergency and OPD are won catchment by catchment — map pack, landmarks, and the pincodes to win first.'
+  },
+  'insights-hospital-instagram-purpose': {
+    path: 'insights/hospital-instagram-purpose',
+    title: "What a Hospital Instagram Is Actually For — It's Not Follower Count | Qlarify Health",
+    desc: 'A hospital Instagram is a proof-of-life channel — the sincerity test patients run after Google. Three jobs it does, and the one metric that does not matter.'
+  },
+  'insights-ai-search-measurement': {
+    path: 'insights/ai-search-measurement',
+    title: 'Measuring Answer Search When the Referral Data Lies | Qlarify Health',
+    desc: 'Answer-engine referral data is unreliable and will stay that way. Three honest proxies: branded search volume, the manual citation audit, and the call-centre intake question.'
+  },
+  'insights-hod-content-onboarding': {
+    path: 'insights/hod-content-onboarding',
+    title: "The HOD Who Won't Record: Onboarding Senior Specialists into Content | Qlarify Health",
+    desc: 'Senior specialists do not resist content; they resist wasted afternoons. The one-conversation contract, the clinic-hour, and the number that recruits the second HOD.'
+  },
+  'insights-appointment-path-leaks': {
+    path: 'insights/appointment-path-leaks',
+    title: 'Seven Leaks on the Appointment Booking Path | Qlarify Health',
+    desc: 'A patient who decided to book still has to survive your booking path. Seven leaks — from the hidden phone number to the form that asks too early — and the sixty-second detector.'
+  },
+  'insights-first-lakh-marketing-budget': {
+    path: 'insights/first-lakh-marketing-budget',
+    title: 'Where the First ₹1 Lakh of Hospital Marketing Budget Should Go | Qlarify Health',
+    desc: 'The first ₹1 lakh buys plumbing, not campaigns: free audits first, then website mechanics, the Google profile, and two doctors on video. The order, with numbers.'
+  },
+  'insights-hospital-content-compound-interest': {
+    path: 'insights/hospital-content-compound-interest',
+    title: 'Content Compound Interest: Why Some Hospitals Stop Buying Growth | Qlarify Health',
+    desc: 'Ads end when the invoice clears; an answer video works for years. The three-year view of hospital content as an asset base, and the cadence that makes it compound.'
+  },
+  'specialties-bengaluru-cardiology': {
+    path: 'specialties/bengaluru-cardiology',
+    title: 'Cardiology Hospital Marketing in Bengaluru — The 2am Search | Qlarify Health',
+    desc: 'How Bengaluru heart patients research and choose — the 2am emergency search, procedure-and-cost queries, and the trust journey that wins cardiac sciences.'
+  },
+  'specialties-bengaluru-ivf': {
+    path: 'specialties/bengaluru-ivf',
+    title: 'IVF & Fertility Marketing in Bengaluru — The Six-Month Research | Qlarify Health',
+    desc: 'Bengaluru fertility couples research for six months before booking. The multi-month journey, the channels that matter, and the trust content that wins IVF enquiries ethically.'
+  },
+  'specialties-bengaluru-orthopaedics': {
+    path: 'specialties/bengaluru-orthopaedics',
+    title: 'Orthopaedics & Joint Replacement Marketing in Bengaluru | Qlarify Health',
+    desc: 'Bengaluru ortho competes with standalone joint clinics and famous single surgeons. Surgeon-led trust, honest cost content, and per-catchment local search that wins the decision.'
+  },
+  'specialties-bengaluru-neurosciences': {
+    path: 'specialties/bengaluru-neurosciences',
+    title: 'Neurosciences Marketing in Bengaluru — Two Funnels, One Specialty | Qlarify Health',
+    desc: 'Stroke minutes and migraine months — Bengaluru neuro runs on two separate funnels. Emergency map-pack dominance and elective question-shaped content, built and measured separately.'
+  },
+  'specialties-bengaluru-oncology': {
+    path: 'specialties/bengaluru-oncology',
+    title: 'Oncology Marketing in Bengaluru — The Second-Opinion City | Qlarify Health',
+    desc: 'Bengaluru cancer families seek second opinions by default. Second-opinion positioning, plain-language condition pages, and the ethical lines that make oncology marketing convert.'
   },
   '404': {
     path: '404',
@@ -887,19 +1072,56 @@ for (const [id, meta] of Object.entries(pages)) {
     'insights-qlarify-patient-acquisition-philosophy': 'Hospital Patient Acquisition Philosophy',
     glossary: 'Glossary',
     calculator: 'Cost per OPD Calculator',
+    tools: 'Free Tools',
+    'tools-youtube-analyzer': 'YouTube Channel Analyzer',
+    'tools-website-audit': 'Website Audit',
+    'tools-ai-search-readiness': 'Answer Search Readiness',
+    'tools-doctor-brand-scorecard': 'Doctor Brand Scorecard',
+    'tools-review-reply-helper': 'Review Reply Helper',
+    'tools-local-seo-checklist': 'Local SEO Checklist',
+    'tools-instagram-audit': 'Instagram Audit',
+    'tools-roi-calculator': 'ROI Calculator',
+    'tools-doctor-youtube-launch-kit': 'YouTube Launch Kit',
+    'hi-tools-youtube-analyzer': 'यूट्यूब चैनल एनालाइज़र',
+    'hi-tools-local-seo-checklist': 'लोकल SEO चेकलिस्ट',
+    'hi-tools-review-reply-helper': 'रिव्यू रिप्लाई हेल्पर',
+    'hi-tools-roi-calculator': 'ROI कैलकुलेटर',
+    'insights-hospital-video-procurement-script-approval': 'Video Procurement',
+    'insights-youtube-channel-score-what-it-means': 'What Your YouTube Score Means',
+    'insights-hospital-homepage-audit-checklist': 'The Homepage Audit',
+    'insights-how-ai-search-picks-hospitals': 'How Answer Search Picks Hospitals',
+    'insights-doctor-brand-scorecard-explained': 'The Doctor Brand Scorecard',
+    'insights-hospital-google-review-reply-guide': 'Replying to Reviews Safely',
+    'insights-hospital-local-seo-fix-list': 'The Local SEO Fix List',
+    'insights-hospital-patient-acquisition-funnel': 'The Acquisition Funnel',
+    'insights-hospital-seo-page-two-problem': 'The Page-Two Problem',
+    'insights-hospital-youtube-first-90-days': 'The First 90 Days',
+    'insights-hospital-review-velocity': 'Review Velocity',
+    'insights-hospital-catchment-marketing': 'Catchment Marketing',
+    'insights-hospital-instagram-purpose': 'What Instagram Is For',
+    'insights-ai-search-measurement': 'Measuring Answer Search',
+    'insights-hod-content-onboarding': "The HOD Who Won't Record",
+    'insights-appointment-path-leaks': 'Booking Path Leaks',
+    'insights-first-lakh-marketing-budget': 'The First ₹1 Lakh',
+    'insights-hospital-content-compound-interest': 'Content Compound Interest',
+    'specialties-bengaluru-cardiology': 'Cardiology · Bengaluru',
+    'specialties-bengaluru-ivf': 'IVF & Fertility · Bengaluru',
+    'specialties-bengaluru-orthopaedics': 'Orthopaedics · Bengaluru',
+    'specialties-bengaluru-neurosciences': 'Neurosciences · Bengaluru',
+    'specialties-bengaluru-oncology': 'Oncology · Bengaluru',
     'video-bengaluru': 'Hospital Video Production Bengaluru',
     'video-hyderabad': 'Hospital Video Production Hyderabad',
     'video-pune': 'Hospital Video Production Pune',
     'video-mumbai': 'Hospital Video Production Mumbai',
     'video-chennai': 'Hospital Video Production Chennai',
     'video-delhi-ncr': 'Hospital Video Production Delhi NCR',
-    'ai-healthcare-video-production': 'AI Healthcare Video Production',
-    'ai-video-ads-hospitals': 'AI Video Ads for Hospitals',
-    'ai-doctor-personal-branding': 'AI Doctor Personal Branding',
-    'ai-patient-education-videos': 'AI Patient Education Videos'
+    'ai-healthcare-video-production': 'Digital Healthcare Video Production',
+    'ai-video-ads-hospitals': 'Digital Video Ads for Hospitals',
+    'ai-doctor-personal-branding': 'Doctor Personal Branding',
+    'ai-patient-education-videos': 'Digital Patient Education Videos'
   };
   // 7a. Inject per-route Service JSON-LD for the 6 service pages.
-  //     Helps AI engines map service-intent queries to the specific page
+  //     Helps answer engines map service-intent queries to the specific page
   //     instead of just the home/org node.
   const serviceDefs = {
     video: {
@@ -984,7 +1206,7 @@ for (const [id, meta] of Object.entries(pages)) {
     }
   };
   // 7b. Inject per-route FAQPage schema with page-specific Q&As.
-  //     Long-tail "People Also Ask" capture — AI Overviews lift these directly.
+  //     Long-tail "People Also Ask" capture — generated overviews lift these directly.
   const pageFaqs = {
     video: [
       ['How much does hospital video production cost in India?',
@@ -1276,7 +1498,7 @@ for (const [id, meta] of Object.entries(pages)) {
     html = html.replace('</head>', faqTag);
   }
 
-  // 7c. Inject DefinedTermSet JSON-LD for the glossary page so AI engines
+  // 7c. Inject DefinedTermSet JSON-LD for the glossary page so answer engines
   //     can extract definitions directly into answer surfaces.
   if (id === 'glossary') {
     const terms = [
@@ -1295,8 +1517,8 @@ for (const [id, meta] of Object.entries(pages)) {
       ['medical-animation', '3D medical animation', 'Computer-generated visualisation of internal procedures or conditions. Useful for explaining what a patient cannot see — anatomy, surgical steps, recovery.'],
       ['ymyl', 'YMYL (Your Money or Your Life)', "Google's classification for content that affects a reader's health, safety, or financial wellbeing. Healthcare sits squarely in YMYL."],
       ['eeat', 'E-E-A-T', "Experience, Expertise, Authoritativeness, Trustworthiness — Google's framework for evaluating content quality, especially for YMYL topics."],
-      ['schema-markup', 'Schema markup', 'Machine-readable structured data using the Schema.org vocabulary, embedded in a web page so search engines and AI systems can understand its content.'],
-      ['faqpage-schema', 'FAQPage schema', 'Structured data that flags question-and-answer content. Lifted directly into Google AI Overviews and ChatGPT/Perplexity answers — high leverage for healthcare SEO.'],
+      ['schema-markup', 'Schema markup', 'Machine-readable structured data using the Schema.org vocabulary, embedded in a web page so search engines and answer engines can understand its content.'],
+      ['faqpage-schema', 'FAQPage schema', 'Structured data that flags question-and-answer content. Lifted directly into Google generated overviews and answer engines answers — high leverage for healthcare SEO.'],
       ['performance-marketing', 'Performance marketing for hospitals', 'Paid media measured against patient acquisition KPIs rather than vanity metrics — every rupee tracked through to confirmed OPD appointment.'],
       ['crm-marketing', 'CRM marketing for hospitals', 'Reactivating an existing patient database through structured email, WhatsApp, and SMS. Typically 4–6x the ROI of new-patient acquisition.'],
       ['whatsapp-business-api', 'WhatsApp Business API', 'The official Meta-approved WhatsApp channel for businesses. Compliant with Indian data norms when consent is captured. Open rates routinely exceed 95%.'],
@@ -1324,9 +1546,31 @@ for (const [id, meta] of Object.entries(pages)) {
     html = html.replace('</head>', dtsTag);
   }
 
+  // 7e. hreflang alternates for the four bilingual tool routes (en + hi).
+  const HREFLANG = {
+    'tools-youtube-analyzer':   'hi/tools/youtube-analyzer',
+    'tools-local-seo-checklist':'hi/tools/local-seo-checklist',
+    'tools-review-reply-helper':'hi/tools/review-reply-helper',
+    'tools-roi-calculator':    'hi/tools/roi-calculator',
+  };
+  const REV_HREFLANG = {
+    'hi-tools-youtube-analyzer':   'tools/youtube-analyzer',
+    'hi-tools-local-seo-checklist':'tools/local-seo-checklist',
+    'hi-tools-review-reply-helper':'tools/review-reply-helper',
+    'hi-tools-roi-calculator':    'tools/roi-calculator',
+  };
+  if (HREFLANG[id]) {
+    const tag = `<link rel="alternate" hreflang="hi" href="https://qlarify.health/${HREFLANG[id]}" />\n<link rel="alternate" hreflang="x-default" href="https://qlarify.health/${meta.path}" />\n</head>`;
+    html = html.replace('</head>', tag);
+  }
+  if (REV_HREFLANG[id]) {
+    const tag = `<link rel="alternate" hreflang="en" href="https://qlarify.health/${REV_HREFLANG[id]}" />\n<link rel="alternate" hreflang="x-default" href="https://qlarify.health/${REV_HREFLANG[id]}" />\n</head>`;
+    html = html.replace('</head>', tag);
+  }
+
   // 7d. Inject visible FAQ <dl> block into blog pages that have pageFaqs entries.
   //     Inserted immediately before the "Related Articles" footer so crawlers
-  //     and AI extractors see the Q&A in rendered HTML, not only in JSON-LD.
+  //     and answer engines see the Q&A in rendered HTML, not only in JSON-LD.
   if (pageFaqs[id] && id.startsWith('blog-')) {
     const faqItems = pageFaqs[id].map(([q, a]) =>
       `<dt style="font-weight:700;color:#1a4a6b;margin:16px 0 6px;">${q}</dt>` +
